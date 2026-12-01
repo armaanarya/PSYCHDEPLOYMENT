@@ -1,13 +1,13 @@
 {
   "attack": "drop",
   "seed": 7,
-  "startedAt": "2026-12-01T22:51:57.005Z",
+  "startedAt": "2026-12-01T22:59:05.493Z",
   "steps": [
     {
       "phase": "Setup",
       "actor": "deployer",
       "action": "deployed five contracts plus Semaphore verifier",
-      "detail": "0xddE78e6202518FF4936b5302cC2891ec180E8bFf, 0xB06c856C8eaBd1d8321b687E188204C1018BC4E5, 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057, 0xAD523115cd35a8d4E60B3C0953E0E0ac10418309, 0x045857BDEAE7C1c7252d611eB24eB55564198b4C, 0x2b5A4e5493d4a54E717057B127cf0C000C876f9B"
+      "detail": "0x5FbDB2315678afecb367f032d93F642f64180aa3, 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512, 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0, 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9, 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9, 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707"
     },
     {
       "phase": "Setup",
@@ -15,8 +15,8 @@
       "action": "created election",
       "detail": "3 candidates, 2-of-3 trustees, board quorum 2",
       "tx": {
-        "hash": "0x60cad0f44339f8e04c61e625fa930492e885fc33c93314d1b84dd449c7052c97",
-        "block": 662,
+        "hash": "0x3e40475aba99bd10b53e9930017ebf0b57cbf87c74e9cc43b9bd98ec50f5f726",
+        "block": 8,
         "gasUsed": 488894
       }
     },
@@ -26,8 +26,8 @@
       "action": "accredited County 1",
       "detail": "office 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
       "tx": {
-        "hash": "0x6add94b99387fd4bcb88b3a5d98ec4d83e5ea604c5bd993cab4e72bf2a0815b9",
-        "block": 663,
+        "hash": "0x1fa34419b90c874e89bbb3cbb396b44aafbc23de61cc0b35fc1075ffb3eb2d3a",
+        "block": 9,
         "gasUsed": 98540
       }
     },
@@ -37,8 +37,8 @@
       "action": "added precincts 101, 102 to County 1",
       "detail": null,
       "tx": {
-        "hash": "0x114972eb390e0333d85a18284244ded050451de53072e77adc8ff85b0ff47cc3",
-        "block": 664,
+        "hash": "0x51ab19418102042bb05cedfc9b4adffffbf876d23fcce61cb7e226c5710c9d30",
+        "block": 10,
         "gasUsed": 104020
       }
     },
@@ -48,8 +48,8 @@
       "action": "accredited County 2",
       "detail": "office 0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
       "tx": {
-        "hash": "0x92e06d7d91adabb7394bce55cf359748b79eec9ddc82918caef5f73f256033bb",
-        "block": 665,
+        "hash": "0xfc47bc6074335d19b4f40f502a231dda780a07c75088b0d7dc0002937072f6e6",
+        "block": 11,
         "gasUsed": 64340
       }
     },
@@ -59,8 +59,8 @@
       "action": "added precincts 201, 202 to County 2",
       "detail": null,
       "tx": {
-        "hash": "0x5400c3b9af1d97c8b07a6b3566e653c14e980d7ff401f17eeb0d2eee5cd4abcd",
-        "block": 666,
+        "hash": "0x182aa9d871b1d2b062bbc9777c75d0f7a4379ea8ed2b47dfcacdbd28930044cc",
+        "block": 12,
         "gasUsed": 86920
       }
     },
@@ -70,8 +70,8 @@
       "action": "accredited County 3",
       "detail": "office 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
       "tx": {
-        "hash": "0x953b96dc4dd65e9253777eb593912e04dab7569dfdc6e4797478b7c87fa92e09",
-        "block": 667,
+        "hash": "0xdec1f94f121a29acbb0f28a18ef3614e7e3592e793d0fda3b4351a180c08a3ce",
+        "block": 13,
         "gasUsed": 64340
       }
     },
@@ -81,8 +81,8 @@
       "action": "added precincts 301 to County 3",
       "detail": null,
       "tx": {
-        "hash": "0x600440bbb6d186ebdc331695f6611010679ae9a0b2aaaddbecd873c00a772f1b",
-        "block": 668,
+        "hash": "0x31625f744ed279b5508dd0b1fd75643c486fff9cf022429b8e3d757b8f784250",
+        "block": 14,
         "gasUsed": 62018
       }
     },
@@ -92,9 +92,9 @@
       "action": "posted key commitments with proof",
       "detail": null,
       "tx": {
-        "hash": "0x8e23340f5de51d676afcf17c8b8513132686748bffba995ae827a71f02f43fdf",
-        "block": 669,
-        "gasUsed": 169718
+        "hash": "0x05ac939381a7f2e27e3900ad5444781ee40a85f029f7b66e9e5eb5b5c737858e",
+        "block": 15,
+        "gasUsed": 169730
       }
     },
     {
@@ -103,9 +103,9 @@
       "action": "posted key commitments with proof",
       "detail": null,
       "tx": {
-        "hash": "0x3277252d552f2392d03240d40e00806b795dbccc698b9d33d8ea89348b060bc3",
-        "block": 670,
-        "gasUsed": 169730
+        "hash": "0x9a294cb2f7b1ea5d75a701cfb8c2a6e9a61350a481411a2319abb760fd98840a",
+        "block": 16,
+        "gasUsed": 169706
       }
     },
     {
@@ -114,8 +114,8 @@
       "action": "posted key commitments with proof",
       "detail": null,
       "tx": {
-        "hash": "0xb1153aae0b4edf190fec1f9aea6f2ff32a557ee546cc147c6ebdcf962ea0279e",
-        "block": 671,
+        "hash": "0x2e3f1cbf45bf5be4138c5859ebfba1122635fd2443fb7f0940a6fa9adc6ba62d",
+        "block": 17,
         "gasUsed": 169718
       }
     },
@@ -125,8 +125,8 @@
       "action": "finalized the election key",
       "detail": null,
       "tx": {
-        "hash": "0x67d06a7492ffdaa532b8460bade6914e3f69d5136aa297471f9e23370d707442",
-        "block": 672,
+        "hash": "0xef67fdfd5e22f30d85833496179771f374f0008641b745000bce7782a6ead30a",
+        "block": 18,
         "gasUsed": 295434
       }
     },
@@ -136,8 +136,8 @@
       "action": "moved to Enrollment",
       "detail": null,
       "tx": {
-        "hash": "0xf837b0b7b5efdcd969e243dc0c0cf94227ca26e397109fb04e61615e401378ed",
-        "block": 673,
+        "hash": "0xbd195643d62114ec9124d763a6d5c641ef2ed0a7f500236e3ded6bd5e72d7ca3",
+        "block": 19,
         "gasUsed": 40826
       }
     },
@@ -147,8 +147,8 @@
       "action": "posted voter-list root",
       "detail": "26 commitments, no names or IDs",
       "tx": {
-        "hash": "0x62cef1ef87dd63f416fa01598bbac25f320ee693ac270ef3c4f26c845eb2d055",
-        "block": 674,
+        "hash": "0xb365b6c172a7a97444aed6516391527be73c59c0811fc320fdee70ba615412b4",
+        "block": 20,
         "gasUsed": 148290
       }
     },
@@ -158,8 +158,8 @@
       "action": "posted voter-list root",
       "detail": "24 commitments, no names or IDs",
       "tx": {
-        "hash": "0xfb0501f175098e64bae7498f62bbcaf961ac5e87484032dbc1e15de3b5700957",
-        "block": 675,
+        "hash": "0xd151696e07f96c8d12fe00cdb00125d1d191f61fa25ce43a450720fba417ad1f",
+        "block": 21,
         "gasUsed": 148290
       }
     },
@@ -169,8 +169,8 @@
       "action": "posted voter-list root",
       "detail": "15 commitments, no names or IDs",
       "tx": {
-        "hash": "0x878c29c3b29de575cc4c27a1e9f78735d95739fbb566cf408af03c84d81070b3",
-        "block": 676,
+        "hash": "0x6cb0c917187f68103049e1d3ffe4d3bb3527e854cde5af70e5a1a3682840431c",
+        "block": 22,
         "gasUsed": 148290
       }
     },
@@ -180,8 +180,8 @@
       "action": "moved to Voting (lists frozen)",
       "detail": null,
       "tx": {
-        "hash": "0xcf63ae6d165278d7dec171eed2dddfbf70e396111362d0fee60c1e68c496492c",
-        "block": 677,
+        "hash": "0x35759fcceca0e02d8118fbba24b4735b6ca10912b37e143268c4597d30e04367",
+        "block": 23,
         "gasUsed": 53364
       }
     },
@@ -197,8 +197,8 @@
       "action": "polls closed, moved to Posting",
       "detail": null,
       "tx": {
-        "hash": "0xa7e2f96b4e5a21d79e3ae26c0f30546379b9e2f5423dff462595d5166da165db",
-        "block": 678,
+        "hash": "0x7a92e0e9d478934912d3bbfc54eaefe724fec209ca0cd8605132affaa7792b40",
+        "block": 24,
         "gasUsed": 36792
       }
     },
@@ -208,9 +208,9 @@
       "action": "posted 12 encrypted records for precinct 101",
       "detail": null,
       "tx": {
-        "hash": "0xfcc8f23461241da731fdb46fb096f30b74f4028a89ed92fe70c356db0d146468",
-        "block": 679,
-        "gasUsed": 1321529
+        "hash": "0x3468986968b712151a0abd10005422f700d09efe0487a319278935e0ef5fec28",
+        "block": 25,
+        "gasUsed": 1321565
       }
     },
     {
@@ -219,8 +219,8 @@
       "action": "posted 12 poll-book check-ins for precinct 101",
       "detail": null,
       "tx": {
-        "hash": "0xfde8c7e8e1dd54179f63bd8e6c22bf68d75bec751ba143265fd91c6286492df9",
-        "block": 680,
+        "hash": "0xc35e2127679077da91cc7d3d41ef71155a96997b993383fbd10eda1b4df5b179",
+        "block": 26,
         "gasUsed": 47596
       }
     },
@@ -230,9 +230,9 @@
       "action": "closed precinct 101",
       "detail": null,
       "tx": {
-        "hash": "0x43aa5a228a2d60b32baf2cf4da30766b5411f3b6ca5dc96f6fd503b398dd9e70",
-        "block": 681,
-        "gasUsed": 72474
+        "hash": "0x42f776c14377e5afecfa05d854ab72654f355c393056ebdf71a8d3513d91ee0a",
+        "block": 27,
+        "gasUsed": 72486
       }
     },
     {
@@ -241,9 +241,9 @@
       "action": "posted 12 encrypted records for precinct 102",
       "detail": null,
       "tx": {
-        "hash": "0x5518e4546e20f77d7599289881ec121e1f90f9cfff7d30147a80da31f3cd336c",
-        "block": 682,
-        "gasUsed": 1046257
+        "hash": "0x6aad8eb8d0b39aec750ee48ea37d70ca05f859b9051cfdc2860092ad616678a9",
+        "block": 28,
+        "gasUsed": 1046185
       }
     },
     {
@@ -252,8 +252,8 @@
       "action": "posted 12 poll-book check-ins for precinct 102",
       "detail": null,
       "tx": {
-        "hash": "0x5971e4fdb55885aa2952f2d0ea356e87fb903ce85765073e67327a8d2b41c182",
-        "block": 683,
+        "hash": "0x5aa1e45504f40f252f3751be929615b6cb381afba568700cf937e7ba548caa93",
+        "block": 29,
         "gasUsed": 47596
       }
     },
@@ -263,8 +263,8 @@
       "action": "closed precinct 102",
       "detail": null,
       "tx": {
-        "hash": "0xc909c2ffedc30efb2961e148269c24b76a911c501deb5529d5a5016285f1caa8",
-        "block": 684,
+        "hash": "0xd2897f1be6ea1fb6c8493ed1d291519fa65a1522d05eb35b9de039c97f322b50",
+        "block": 30,
         "gasUsed": 55386
       }
     },
@@ -274,9 +274,9 @@
       "action": "posted 10 encrypted records for precinct 201",
       "detail": null,
       "tx": {
-        "hash": "0x37295a3b3edb5464a44839412d7f69d85eb5cc69a1c68534a5f431c65c6f69a7",
-        "block": 685,
-        "gasUsed": 920635
+        "hash": "0xe3bac191a673de1a5c2f3e89017bd8eda14f404984476707a76628ff66313ef7",
+        "block": 31,
+        "gasUsed": 920623
       }
     },
     {
@@ -285,8 +285,8 @@
       "action": "posted 10 poll-book check-ins for precinct 201",
       "detail": null,
       "tx": {
-        "hash": "0xe784f63823803587c81c4a0895273461aedbda93c9dee82684bf42edd32db5ff",
-        "block": 686,
+        "hash": "0x1567018c07a1a15d6085835d487d59e4e23cf153c47d4d74c24b70a07d48c361",
+        "block": 32,
         "gasUsed": 47596
       }
     },
@@ -296,9 +296,9 @@
       "action": "closed precinct 201",
       "detail": null,
       "tx": {
-        "hash": "0xf2f3909bd7fc4591faa1ac6f3dd79b7e5136f22fa8f1d2fd7abd16c118c90983",
-        "block": 687,
-        "gasUsed": 55374
+        "hash": "0x26173a1e7c3c1fc9b1ffe927346576067f43e84a61d7b29b612f5d741c330ef4",
+        "block": 33,
+        "gasUsed": 55386
       }
     },
     {
@@ -307,9 +307,9 @@
       "action": "posted 7 encrypted records for precinct 202",
       "detail": null,
       "tx": {
-        "hash": "0xba1587700c6b03491e7eed4449b91ef83ff65d84981825955926cf8742a9ff5e",
-        "block": 688,
-        "gasUsed": 689801
+        "hash": "0xeacf8b0a22e5b502b11c190862f4b0505ed44c4c6a8b64e61f3dfffbdb333ca6",
+        "block": 34,
+        "gasUsed": 689693
       }
     },
     {
@@ -318,8 +318,8 @@
       "action": "posted 8 poll-book check-ins for precinct 202",
       "detail": null,
       "tx": {
-        "hash": "0xa96059e6443ca31d3fdc1c8049bfe50f0330b3fb753af9785322f0002a5b4b56",
-        "block": 689,
+        "hash": "0xa7b1558bc07ff903896bad58d561dc23440857a2e5c3fceab611f8df2fe747c1",
+        "block": 35,
         "gasUsed": 47596
       }
     },
@@ -329,9 +329,9 @@
       "action": "closed precinct 202",
       "detail": null,
       "tx": {
-        "hash": "0x611da5ba6c446a926b179f62ccc812c0808d62e2c1e6384496fdeb3fa4004cdd",
-        "block": 690,
-        "gasUsed": 55386
+        "hash": "0x3c0eb18a9a2c38d154e72d9694c76960d3b3c63dce27e1af7d9e685ba838e556",
+        "block": 36,
+        "gasUsed": 55374
       }
     },
     {
@@ -340,9 +340,9 @@
       "action": "posted 12 encrypted records for precinct 301",
       "detail": null,
       "tx": {
-        "hash": "0x10976333fedacabfd1db119f98378f7e021bdfb81f74a7cf74d971179e714579",
-        "block": 691,
-        "gasUsed": 1046197
+        "hash": "0x7b4a56c856738d7228a73a39dc29f1773603e20ee378b8a4af786cbb25043834",
+        "block": 37,
+        "gasUsed": 1046137
       }
     },
     {
@@ -351,8 +351,8 @@
       "action": "posted 12 poll-book check-ins for precinct 301",
       "detail": null,
       "tx": {
-        "hash": "0x2f4b6a9b34278f6ced6368976d88cff2b2c9cd66a0dadc0e0584c22dc61ec96e",
-        "block": 692,
+        "hash": "0xafc5fcf7d58696a2220eeba42a792a5ec087ebe3fd3ded2580906431c1dfc947",
+        "block": 38,
         "gasUsed": 47608
       }
     },
@@ -362,8 +362,8 @@
       "action": "closed precinct 301",
       "detail": null,
       "tx": {
-        "hash": "0x1fd215a38564f878da69b15832805bb732dd5ecbb825f0561f30dbd26077658f",
-        "block": 693,
+        "hash": "0x9a983573d531bba237c388f6671abd0a260579d7e7cad19e9d636e010ca10b5d",
+        "block": 39,
         "gasUsed": 55398
       }
     },
@@ -385,8 +385,8 @@
       "action": "committed to an audit-seed secret",
       "detail": null,
       "tx": {
-        "hash": "0x9b92082130ea524a7803929e1711dcb2aed58c183e6158f2a787eb92e4b605aa",
-        "block": 694,
+        "hash": "0x506cb6db9b9f929390703235d49bac0a2a396a951564205fdf76d7d442f4902b",
+        "block": 40,
         "gasUsed": 99733
       }
     },
@@ -396,8 +396,8 @@
       "action": "committed to an audit-seed secret",
       "detail": null,
       "tx": {
-        "hash": "0xafc3648bfd757f384cfd724df0eccfde8944740c8e9e05c39e01d2e7509daf63",
-        "block": 695,
+        "hash": "0xc7cb470ad39c53638d15f4dc0e074b7af5d22d573de70e280dd4ceaf06e3c3fc",
+        "block": 41,
         "gasUsed": 82633
       }
     },
@@ -407,8 +407,8 @@
       "action": "committed to an audit-seed secret",
       "detail": null,
       "tx": {
-        "hash": "0x684a95cb1d63328dd0ea3cd7de9df21e168b93ad4eac7c58bd74b5c6109b2120",
-        "block": 696,
+        "hash": "0xfdde87df9caf06cec66987a2f0ba5b8983f2f214033692e42164a8aec7ed1179",
+        "block": 42,
         "gasUsed": 82633
       }
     },
@@ -418,8 +418,8 @@
       "action": "moved to Tally",
       "detail": null,
       "tx": {
-        "hash": "0x337dca61402c49c52565bdf5294e13dbebcbb0481b46b32ddc9af7e6bed0ea04",
-        "block": 697,
+        "hash": "0x36e4d3077b7ff4d6fd8df6fd0ac2b6d112faa7d7397f175e681657c0392c6922",
+        "block": 43,
         "gasUsed": 46288
       }
     },
@@ -429,8 +429,8 @@
       "action": "posted decryption share of the total with proof",
       "detail": null,
       "tx": {
-        "hash": "0xa5cad42c339e65763da405a39f0cc3df3ead10d70c80f86a47f7287ebb18ce6c",
-        "block": 698,
+        "hash": "0xc9bbc1cb2dc9cc11620eb1cedbb32bbf8534888571b6db151143dbcfc0a73f76",
+        "block": 44,
         "gasUsed": 383148
       }
     },
@@ -440,9 +440,9 @@
       "action": "posted decryption share of the total with proof",
       "detail": null,
       "tx": {
-        "hash": "0xc5e9a0d17785de0499add022b45312ce4f308074b025f33fe54a0239b59ecb0a",
-        "block": 699,
-        "gasUsed": 348936
+        "hash": "0xcd8129f613b81e11984cec9b3e2a23c3172e8c2b59306c4cb8fb898137ca4e32",
+        "block": 45,
+        "gasUsed": 348948
       }
     },
     {
@@ -451,8 +451,8 @@
       "action": "submitted counts; contract verified them",
       "detail": "Candidate A 18, Candidate B 26, Candidate C 9",
       "tx": {
-        "hash": "0x31f28820ca36a2538639c06388c0fd749693826ef9a0da3d8f1580820fda01f1",
-        "block": 700,
+        "hash": "0xe14ceeb85a288cbe3d0ec626115b136f221091d3d81df519b6101c89b6936b7f",
+        "block": 46,
         "gasUsed": 326388
       }
     },
@@ -462,8 +462,8 @@
       "action": "set audit plan",
       "detail": "sample 42 of 53, risk limit 5%, diluted margin 15.1%",
       "tx": {
-        "hash": "0xd289ea0b3ef6f4514fe28ac8bf5ceb11f738531622e4378bfd40153e384110cc",
-        "block": 701,
+        "hash": "0x709d0ab03213f83dbfb8140173f9cde9ed8f4f8a390831790a426c797157279b",
+        "block": 47,
         "gasUsed": 59869
       }
     },
@@ -473,8 +473,8 @@
       "action": "moved to Audit",
       "detail": null,
       "tx": {
-        "hash": "0xa8a6c1ed733aadf7d88bdacb33939d35240a5223e5a611ff8a534ec4fa46d12b",
-        "block": 702,
+        "hash": "0x547f1c7cdbb4fb79b827dbd4ace319dc9482099f99dd7af4249e02c477a28f1c",
+        "block": 48,
         "gasUsed": 44152
       }
     },
@@ -484,9 +484,9 @@
       "action": "revealed seed secret",
       "detail": null,
       "tx": {
-        "hash": "0x8dd00dc015ad4e66a39b782b0e983475a3167cfa083183fe5ea10f34dd52bf7e",
-        "block": 703,
-        "gasUsed": 123568
+        "hash": "0xa251beae184693ff975173fd3ddc367003c527678aa296a04431673b477eac78",
+        "block": 49,
+        "gasUsed": 123556
       }
     },
     {
@@ -495,8 +495,8 @@
       "action": "revealed seed secret",
       "detail": null,
       "tx": {
-        "hash": "0x08e33f0196d9e3eb6d88828e854ee7576491fe2da73a1d08ff6f569702c1f307",
-        "block": 704,
+        "hash": "0x9a58321af0b7fca21bfecdd6365e986d14424d962d3d69437c5fda00702aa068",
+        "block": 50,
         "gasUsed": 69263
       }
     },
@@ -506,8 +506,8 @@
       "action": "revealed seed secret",
       "detail": null,
       "tx": {
-        "hash": "0xcecf652863beb8503373af0498cc701cefb3ccf70bb1120d00188bdf9be2ad13",
-        "block": 705,
+        "hash": "0x13746361f9dccaf5d67de8e8c52bd60089a3d628aa23ae5491740cb0ca04a8c6",
+        "block": 51,
         "gasUsed": 69263
       }
     },
@@ -517,8 +517,8 @@
       "action": "finalized public audit seed",
       "detail": null,
       "tx": {
-        "hash": "0x226070dd4ddb54b85d8f2f30db150f7fc5abc6f84a6e7d3eaa9d7301bc667cc7",
-        "block": 706,
+        "hash": "0x9d2f4de6b6b4200467c37773982f5fe7f8262b27ee9e1472c5aeccdf733bf937",
+        "block": 52,
         "gasUsed": 85805
       }
     },
@@ -528,9 +528,9 @@
       "action": "compared sampled ballot #1 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x8e997806bcb9afb77708ce4fc50c23e3bc0a00f7310a19fc725cb68f9ad9e6e4",
-        "block": 707,
-        "gasUsed": 171449
+        "hash": "0x5a3e870c6c155da7d4b5a880f1bb07760d11082f70e5d53ff7cdff64fb164478",
+        "block": 53,
+        "gasUsed": 171437
       }
     },
     {
@@ -539,63 +539,63 @@
       "action": "compared sampled ballot #2 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x25270a9c611b060c17970f8c6cb1b5d251273f4bd236fcee74b012b7792270d2",
-        "block": 708,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 2 office",
-      "action": "compared sampled ballot #3 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0xba7512bd56f0992d47e163e8c64df4a3f90b631c0dd2960be473281e329a4013",
-        "block": 709,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 1 office",
-      "action": "compared sampled ballot #4 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x9c5eab0d9d3c2d0945d72c3eec56ab4ac5a0bf602ff3aed998a5b508c7a803bb",
-        "block": 710,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 1 office",
-      "action": "compared sampled ballot #5 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0xf7be59b8830856f026720d8a6aef8badde2cf5363cb074698137587fc795422c",
-        "block": 711,
+        "hash": "0x65893d79acc62b0317764987bfbe11919ead70dd0b580e2220324841fa9cf6f3",
+        "block": 54,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
       "actor": "County 3 office",
-      "action": "compared sampled ballot #6 with paper",
+      "action": "compared sampled ballot #3 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x2d8143bf2ac82b7c859fd5ce897ac0f175d492a561ab430d5db8bc0b01de6a4c",
-        "block": 712,
+        "hash": "0x64e4bd937f57801aa226e17455d0f9c0e7d593a83ee87a6fedc9fd01e1e5598a",
+        "block": 55,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #4 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x3b7a0b03fa20a89288471418d017874694f63bfa907061c117ec28e413a070fc",
+        "block": 56,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #5 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xe33ce6596b5a37972fc6ba7135f7ae189c6b526d6dcf3e6ddde07bbb1c4762c2",
+        "block": 57,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
       "actor": "County 1 office",
+      "action": "compared sampled ballot #6 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x3f41ce04925c09d57c4eae5898faa8537e31de31dd176a4f08627068c887b757",
+        "block": 58,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
       "action": "compared sampled ballot #7 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x4429ad2225498b6edaa3b05bf92801275bdb45cdc3bfd4183e4da229f8b8a69a",
-        "block": 713,
+        "hash": "0x02097626ea6050cb450630514d890c3aff80f80311098fca417f35b91d7f3ddf",
+        "block": 59,
         "gasUsed": 137261
       }
     },
@@ -605,8 +605,8 @@
       "action": "compared sampled ballot #8 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xfe76763955997ddc81d61f94f0f4618690a05e88ba79c29132ca695bbb8e2033",
-        "block": 714,
+        "hash": "0xde8c9e0f31b89fc26b51035773273e138adf47dc74d75054e3819f1a18aabc20",
+        "block": 60,
         "gasUsed": 137261
       }
     },
@@ -616,63 +616,63 @@
       "action": "compared sampled ballot #9 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x3f9d8cd6c112414afcec09989010013356a5fbc2661021edc101adb3596920e6",
-        "block": 715,
-        "gasUsed": 137249
+        "hash": "0xd21ab86c18a868ef30bec2dcf4e9e6ea3de0d44c9d61ddd9754dd289dc765079",
+        "block": 61,
+        "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 1 office",
+      "actor": "County 2 office",
       "action": "compared sampled ballot #10 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xb59ff7da3a8443324daf08e502730cd4f5c8a820e19ffa3f2388408b0c048f28",
-        "block": 716,
+        "hash": "0x313e9d2e2700481ef30aa5daedc9e8ded710f6b5829230a85c0c9022bff04b99",
+        "block": 62,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 3 office",
+      "actor": "County 2 office",
       "action": "compared sampled ballot #11 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xa9f659e88eff77688600c335dbeb8fd693e6b8bbee072eabf82f41e922e19a79",
-        "block": 717,
+        "hash": "0xeb690be987f0d5d3ff966d775b0f020637c13bd15663eb44da86475846a2dabd",
+        "block": 63,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 3 office",
+      "actor": "County 2 office",
       "action": "compared sampled ballot #12 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x04d27e472f1f773eb5a887b487afcfc65f36a9265bbf8696fe0331dd0026dfdc",
-        "block": 718,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 3 office",
-      "action": "compared sampled ballot #13 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x46d511128b144a175707e7b7d5d0a53c0b6e40d479002bdb2382e438cf431e6c",
-        "block": 719,
+        "hash": "0x91c26397a87890d4d40ed0a6a1a9c1894722d5ee14a8e0d0acd0dd020135714a",
+        "block": 64,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
       "actor": "County 1 office",
+      "action": "compared sampled ballot #13 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x5219e10418235e0a82cc859cee1f23a93666afa522a903ae0a2c4c49bb864c22",
+        "block": 65,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
       "action": "compared sampled ballot #14 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xef9887abc8463ec6ea4086bb87d23c97a1413ea7d0f559845d0a8fc9679e48b1",
-        "block": 720,
+        "hash": "0x6730b3143e8075f461baa3a0e573adc751b60d90f1393a596de41cf494ca7559",
+        "block": 66,
         "gasUsed": 137261
       }
     },
@@ -682,19 +682,19 @@
       "action": "compared sampled ballot #15 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x226e03bad0fc61138c20168616217ba8fc7897025b0f4c0560d7aeec51319fdd",
-        "block": 721,
+        "hash": "0xe11bbc2e7c2d6aa61f43d00e7e3a3fa7569c11ea19bf4416dc267599955f25b6",
+        "block": 67,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 3 office",
+      "actor": "County 1 office",
       "action": "compared sampled ballot #16 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xe4e5ff187423a98de706b7c49eb52400ce21fe99bbb4c91057622049d4102a9a",
-        "block": 722,
+        "hash": "0x36d32b387d4679498d445466a96e7332d57dd6b5e74b5906111f37a5119420cd",
+        "block": 68,
         "gasUsed": 137261
       }
     },
@@ -704,152 +704,152 @@
       "action": "compared sampled ballot #17 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xae667ec4c27cadeede5c579cdef308b7da821082334119f81627e787295484d5",
-        "block": 723,
-        "gasUsed": 117361
+        "hash": "0xe0cb681dc851d0e196cb8f20fb2181247d7999b264b36f280130f2c8221cbe09",
+        "block": 69,
+        "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 1 office",
+      "actor": "County 2 office",
       "action": "compared sampled ballot #18 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x8ea37a6e0d88c3f6dd6933bca9ed61f14025a1da3218c9a77b3d3575794159b8",
-        "block": 724,
-        "gasUsed": 117361
+        "hash": "0xfbb51d1fd9711da3c91bf673a792c1057749d5a4c0cef0ae46e9ec84dabd9ac5",
+        "block": 70,
+        "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 2 office",
+      "actor": "County 3 office",
       "action": "compared sampled ballot #19 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x0d73f53758cb8fc0b3b1423e24f7c87c7aad65eafa4c7023be7ce4551b9ebadc",
-        "block": 725,
-        "gasUsed": 137249
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 3 office",
-      "action": "compared sampled ballot #20 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x442bddcdb778a6b33b8ffee493f12e66defbb8900cc6d98377f864496a5d9a8c",
-        "block": 726,
+        "hash": "0xf2a212599078526073bce6ef49641d191619d0db08016b4c3d117d19716b4600",
+        "block": 71,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
       "actor": "County 1 office",
+      "action": "compared sampled ballot #20 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xbbd3d911bc0bce125bff90db05201f24c0a0bd80fad09a535c3dd1a6334b1f88",
+        "block": 72,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
       "action": "compared sampled ballot #21 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x596d38501d1b873f35e2db953b5d25ebce035b979aa31be2b5e382916b937a5f",
-        "block": 727,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 3 office",
-      "action": "compared sampled ballot #22 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x5b71c8759d32b8cce39d0a4335bbf0eefa37c983e65a1e736281baece7d1ac2a",
-        "block": 728,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 3 office",
-      "action": "compared sampled ballot #23 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x45d731935ad3bc6718c166c895e5e774ff5810bb10d209b7bd9282a22c01df7f",
-        "block": 729,
+        "hash": "0x6d974fd491fbaf6502cfb2439895307fd6829a66e58ce4276985c7d7aab8eadd",
+        "block": 73,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
       "actor": "County 2 office",
+      "action": "compared sampled ballot #22 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x02892834e35a0b6b44e25dea90af5ca1056f17f4ded95ad8051c712d20effd6d",
+        "block": 74,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #23 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xd4dacb61f67bec7207d0f444eaae407744b507bef80fe98d5266ccced003c4fb",
+        "block": 75,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
       "action": "compared sampled ballot #24 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xeee0e42d1601efa19279f05bc440c19a35629943eff652ba35c4204efb88c4e3",
-        "block": 730,
+        "hash": "0x06de2166d7fb56d19b89387ef6170bdaa111bb58ca62755eb5071cb0e8626bc6",
+        "block": 76,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 3 office",
+      "actor": "County 1 office",
       "action": "compared sampled ballot #25 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x7b676f317cc119b97cbb07a62675e837ef130f5c356818f74fdfe9de3a304004",
-        "block": 731,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 1 office",
-      "action": "compared sampled ballot #26 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x455eccafd904628e97dad0743c91d22a916f159212901dfe59830dcb6f281f81",
-        "block": 732,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 1 office",
-      "action": "compared sampled ballot #27 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0xdd655e8cf66e13472f45044696bbbb4dbcce070cc607ee3cde11eab935e56ee1",
-        "block": 733,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 3 office",
-      "action": "compared sampled ballot #28 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x6879fb496e30b700b10045a09f546969bc0ffe828a7766f6c5b5320f0c425d4a",
-        "block": 734,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 1 office",
-      "action": "compared sampled ballot #29 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x048c12ec6efbdab97983dda23333cf75015728fb88dadb87e59ccb7691cb9443",
-        "block": 735,
+        "hash": "0x3dafe11a464ac001c7bcf102519fff629c06251624621b78addc4f47494a171a",
+        "block": 77,
         "gasUsed": 137249
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 1 office",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #26 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xea9f0206d80cd2bcce2f544e2c66aeb4d7de170b3d1b6220e83ce8d79d5300cc",
+        "block": 78,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #27 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xeb902b41d58a58c7890aff4dbec3f6e34b24c3df435658ede70ad3332bc3dd79",
+        "block": 79,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #28 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x5c5571e51c017bd3a405cb98de610bbfdde7c4d889d14a2b880e7e20eacab7fb",
+        "block": 80,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #29 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x86d3ab0dfa1a0df34517dbfd6d4ee0290ea29d30f0721be85d33594da3a0441a",
+        "block": 81,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
       "action": "compared sampled ballot #30 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xfdae580bc6a2b90414dc4a7903000b3ce1908343442e22f70b36823b0122ad24",
-        "block": 736,
-        "gasUsed": 117361
+        "hash": "0x5fbcb6b1f3f333d651518ccc9d20e8a82b7dd18aaa2f4ba2353a7e65262d63d1",
+        "block": 82,
+        "gasUsed": 137261
       }
     },
     {
@@ -858,8 +858,8 @@
       "action": "compared sampled ballot #31 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x8ebdd7594dcc6dc86a34e0d46e3bcc217a9003a8fd1b8df1489d7db298300aa2",
-        "block": 737,
+        "hash": "0x31c4d18875796f31060732f613bcdf971bcdb47acaa21fa552998e645f8fa5a8",
+        "block": 83,
         "gasUsed": 137261
       }
     },
@@ -869,30 +869,30 @@
       "action": "compared sampled ballot #32 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xee6292059dc46847db7bde5511966301307285e7563379ec734778feaef0d851",
-        "block": 738,
+        "hash": "0xbb2040511df64c904c6e5c10f1ffc4f0707999beb00585e8d38f3dc0b9c743fc",
+        "block": 84,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #33 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xea2cdf5ee42df820575cfa489f73e6415f13423f9c66315beaba837e309ec712",
+        "block": 85,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
       "actor": "County 1 office",
-      "action": "compared sampled ballot #33 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0xf0d26854d80d46719588b04e950533e8c1bb25f58b204db2e5b4aef54c003445",
-        "block": 739,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 3 office",
       "action": "compared sampled ballot #34 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x67f1cd54c52178ffe538c35f77266080c7fc22577d75b4ea9cc65989863b05b9",
-        "block": 740,
+        "hash": "0xa78256e034dd2050dd320ad95f79ea34cdd036930de3848c7766941be8a9da71",
+        "block": 86,
         "gasUsed": 137261
       }
     },
@@ -902,19 +902,19 @@
       "action": "compared sampled ballot #35 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x86da138e18b53d59781922f4b36df9094a14fbd762693c5c1d9e34d92253e75c",
-        "block": 741,
-        "gasUsed": 137261
+        "hash": "0xea288b7baff19d6ece3d1f39098e880db6f67cfe88c8a9e535e892bd5f7df290",
+        "block": 87,
+        "gasUsed": 117361
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 3 office",
+      "actor": "County 1 office",
       "action": "compared sampled ballot #36 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x046fe93c7bfd4951b4bbe09aa25f0f4f89c68dee9ed12e9c029be3ba9629a4f3",
-        "block": 742,
+        "hash": "0xdee47987f6e9d7d149a911d83657e81bb55a1744e6631859f3eced3ebfad8a38",
+        "block": 88,
         "gasUsed": 137261
       }
     },
@@ -924,30 +924,30 @@
       "action": "compared sampled ballot #37 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x09c6caffe7e486a19ac620f5a5ee24bda273fea50c6efa9aa0796941f7a260f2",
-        "block": 743,
+        "hash": "0xb7888729a9245bf76d4c4a81874ac1e52dad40bf5098319eb28f289b81b6cbe0",
+        "block": 89,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 2 office",
+      "actor": "County 1 office",
       "action": "compared sampled ballot #38 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xd93d7a333a753bcffaef6da71557e7023213e461ec4412906f6c0c44e357f783",
-        "block": 744,
-        "gasUsed": 137249
+        "hash": "0x4dc0ed5440853e31af17d13c11207c2de951a85b1ab85faf37d09a3294d0aed8",
+        "block": 90,
+        "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
-      "actor": "County 2 office",
+      "actor": "County 1 office",
       "action": "compared sampled ballot #39 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xeca68ca84f1f822e6abca5355d5cff089a2546d1840b370ed80d01010f588a70",
-        "block": 745,
+        "hash": "0xc75ce1c03b487a8eca636ca424bb1abd6418db9a5f7c1274069b88767a00cecc",
+        "block": 91,
         "gasUsed": 137261
       }
     },
@@ -957,30 +957,30 @@
       "action": "compared sampled ballot #40 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0x17e5a5503a801c3f185ca00ea5377fc1c377e545bb5ed151092f477c5798757d",
-        "block": 746,
+        "hash": "0x454bd9ee53b755e5b3ce6068c604d69f0ec4a25458dc079ce24656df461a0876",
+        "block": 92,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #41 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x4810469f5171a5367d2975d2ef64545160a1ef9e71899a91d3c94b874a6f971d",
+        "block": 93,
         "gasUsed": 137261
       }
     },
     {
       "phase": "Audit",
       "actor": "County 1 office",
-      "action": "compared sampled ballot #41 with paper",
-      "detail": "matches",
-      "tx": {
-        "hash": "0x9f3d03865ecd5f68c8ac529453c966d3f3755a3bbf023d8c16588a9cbeeb427d",
-        "block": 747,
-        "gasUsed": 137261
-      }
-    },
-    {
-      "phase": "Audit",
-      "actor": "County 3 office",
       "action": "compared sampled ballot #42 with paper",
       "detail": "matches",
       "tx": {
-        "hash": "0xd48eadbeb2fbf83519a10248f6ca3ca5f9f36b5b45e20221ce310909f72d4840",
-        "block": 748,
+        "hash": "0x652ba8dbc038084b9b9e4ce69e93b88599cb902f65a04d78732a1a2f46520bf1",
+        "block": 94,
         "gasUsed": 137261
       }
     },
@@ -990,8 +990,8 @@
       "action": "closed audit: full hand count",
       "detail": "paper count Candidate A 18, Candidate B 27, Candidate C 9",
       "tx": {
-        "hash": "0x7349d596fea52a0fd584178d420b1f851b47b3df34e75e6631c25263b85a1959",
-        "block": 749,
+        "hash": "0xc5fd9cfd6065e4bdc3c66affae77092177ea8e1f307db674a344319ad186e8f3",
+        "block": 95,
         "gasUsed": 78621
       }
     },
@@ -1001,8 +1001,8 @@
       "action": "approved certification report",
       "detail": null,
       "tx": {
-        "hash": "0x50b50e747fa6df4d23a8353607d621bc8f345b19b0569b62d84de32847d6bb5c",
-        "block": 750,
+        "hash": "0x431c19d9ea32f5c535ac11cb6fe737778dd32e987e6007d24c127d8acf615bf6",
+        "block": 96,
         "gasUsed": 53304
       }
     },
@@ -1012,8 +1012,8 @@
       "action": "approved certification report",
       "detail": null,
       "tx": {
-        "hash": "0xcfdef4a0d56b34f8d83b9719cf707e43becd6412b25db9f7beb079e11e77578d",
-        "block": 751,
+        "hash": "0x10536464500a265f304fa92ab27e7e07aa2ab65895bbc1812252bd9b1fdd0aef",
+        "block": 97,
         "gasUsed": 53304
       }
     },
@@ -1023,8 +1023,8 @@
       "action": "certified the election",
       "detail": "on the hand count of the paper",
       "tx": {
-        "hash": "0x737769011d335bceb9fa39a818d162228ff745e95196b88c02ee4711ae506045",
-        "block": 752,
+        "hash": "0xed0de6c5f43818c433639baaccb25dc070aba811ff5a2a66552710b73f83b01f",
+        "block": 98,
         "gasUsed": 82414
       }
     }
@@ -1034,15 +1034,15 @@
     "precinct": 202,
     "detail": "office skipped record #3"
   },
-  "finishedAt": "2026-12-01T22:52:00.714Z",
+  "finishedAt": "2026-12-01T22:59:09.924Z",
   "chainId": 31337,
   "contracts": {
-    "ElectionRegistry": "0xddE78e6202518FF4936b5302cC2891ec180E8bFf",
-    "SemaphoreVerifier": "0xB06c856C8eaBd1d8321b687E188204C1018BC4E5",
-    "VoterListRoot": "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057",
-    "BallotBoard": "0xAD523115cd35a8d4E60B3C0953E0E0ac10418309",
-    "TallyVerifier": "0x045857BDEAE7C1c7252d611eB24eB55564198b4C",
-    "AuditSeed": "0x2b5A4e5493d4a54E717057B127cf0C000C876f9B"
+    "ElectionRegistry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "SemaphoreVerifier": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "VoterListRoot": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "BallotBoard": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "TallyVerifier": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "AuditSeed": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707"
   },
   "election": {
     "id": 1,
@@ -1086,304 +1086,304 @@
     {
       "voter": "V-0001",
       "precinct": 101,
-      "code": "0xba8a6830c20871ac73326f608c58823fcd5fadf1c0ad998228cb9cbef85dade9"
+      "code": "0x0c0b306ea5ed4fcc5fe22edcfdf5fae33e24322a4d55f656fffdd1c9e55f953f"
     },
     {
       "voter": "V-0003",
       "precinct": 101,
-      "code": "0x61a806b1b3becf88a20fddace032130c88a94307b6ee8d1cb6fd884525e7d3dd"
+      "code": "0x5720cfc28ae978c33ec9cea9ae1991c9804a613b8791585a56cd401528e96b6d"
     },
     {
       "voter": "V-0004",
       "precinct": 101,
-      "code": "0xa5391b143e8b1238e234e8c24383739914bfc3468e117348a2180848a6b581a0"
+      "code": "0xdb40af0b7057d33587b7961fdd52cc885e1f9f529db7398a99487038064bd69f"
     },
     {
       "voter": "V-0005",
       "precinct": 101,
-      "code": "0xeb56d3984dc8cf4d3be70ae8a4875b3ddccb21b471c9630cf5e04682847b9404"
+      "code": "0x60ebc68df4d92aa42d38dae465e19adcdf3849ca45c888011220c25427213c57"
     },
     {
       "voter": "V-0006",
       "precinct": 101,
-      "code": "0xdaaa47383de48eb39e29b5297e9a10f22d53f75bbc55cbbbcf6fa39e0ea51b8e"
+      "code": "0x188e13cc097fc47cee2b653974ab0eb0be537b7366663ec6ad01affb647cc1b8"
     },
     {
       "voter": "V-0007",
       "precinct": 101,
-      "code": "0x90c3d7d7ba6d6f5e82b657550cfa08258572e50c245805b7314cfd2f8e4e59dc"
+      "code": "0xa4ceb26058cc664ded0daffbba888f6372f9359aff2807cec6238993399d9ff8"
     },
     {
       "voter": "V-0008",
       "precinct": 101,
-      "code": "0x23e1199b74c34ad339b459cbeb178325659d4c11e6388c5d51485f15baf0fab9"
+      "code": "0x9cb5f9a0ddac1fc71be9a294ecb7c4243d7d42194fc7918e4c3769ebcb6de10b"
     },
     {
       "voter": "V-0009",
       "precinct": 101,
-      "code": "0xc5ad7a84119f45b864492a796d59ea13c043b543664de70253d9174af76aed63"
+      "code": "0x22d239724cff1410d9935cebcb63cee68d5cc197db474a3c7452b8970bbafb6b"
     },
     {
       "voter": "V-0010",
       "precinct": 101,
-      "code": "0x563142434fb5f79c8699d173c5b06f570c598b26a38f07ffba494888c2a63f3e"
+      "code": "0x9d7cc0a05204ef6412dc2d4cef7069d249aac9ce87b0be0da7449f26f2948141"
     },
     {
       "voter": "V-0012",
       "precinct": 101,
-      "code": "0xe060aad55a365aa99ad33a8d95f088e6c612b4c28b8ba9b184a706be4ab5d3b2"
+      "code": "0x878d4bd0d4bf48945ca99ddee0b4631aeea5b630a9d969941620e72dfac0f6cb"
     },
     {
       "voter": "V-0013",
       "precinct": 101,
-      "code": "0x4ce7e5539aba7246e4481842b558d3a0a3cf037692d88182cf8207f8c6b4b45e"
+      "code": "0x7c06c073de8037bc80349e50c2dd9dfde9c47327d9dfedc90133700a81fdf5a7"
     },
     {
       "voter": "V-0014",
       "precinct": 101,
-      "code": "0x859b1a0fc08a2286f755099c81677d2529cc67974d2e8cceedb75f00fbd9c1c6"
+      "code": "0x97860b3cd8be181b60464c7c7138ad70ea18b0e3e5bb43659cc0d56fae462966"
     },
     {
       "voter": "V-0015",
       "precinct": 102,
-      "code": "0xfe4c59a44465d3fc6458ceca724b1bb45b5c8573c105f0de94d2d1056a9c52fa"
+      "code": "0xf97f887de783f558d31f5e5b0b6692e0c70f2bbed9d0dbcfdd8aafc89665aba4"
     },
     {
       "voter": "V-0016",
       "precinct": 102,
-      "code": "0x314e83b9b5b1e9a8701ecec652f51047b8fa4b51994b04b52893c01089e392e6"
+      "code": "0xde15955b1e6136c53f5296336a2e5d023971b39203d45c2c716efdfdfd3d440f"
     },
     {
       "voter": "V-0017",
       "precinct": 102,
-      "code": "0x01905b5bdb7376e2ab04aaaeffecc7abab0fa148905d838fbcd03ba131b6170c"
+      "code": "0x6b054a76eb780c8d263e11805d1c16a1095b1085127463df36fd321c304da9a1"
     },
     {
       "voter": "V-0018",
       "precinct": 102,
-      "code": "0x09492f0648561a4b31b00832f64084dee3e48541be3c37997e2a8a4b5bfe9308"
+      "code": "0xfc32ce3c57a606d5ba15daa00777f1868a11e94cb946d4418acb834599bdd15d"
     },
     {
       "voter": "V-0019",
       "precinct": 102,
-      "code": "0xebfeeace7318e78dbb69182af60553fdb2c708baeb6405cec5bd22b74ec276fe"
+      "code": "0xa3f83e3ded06e31c8c99e265bcf3d62f0bb6e2f0753d1c4d9e5c9ea8d7bf7dd6"
     },
     {
       "voter": "V-0020",
       "precinct": 102,
-      "code": "0x195c2df5a9190dc50c1e6d56ee4de89b5b040190f0edd91c0477e13dc06bde99"
+      "code": "0x70166622c4216344f61311b5b1bb7f0796b04e906edd160441ef244daf3a6c22"
     },
     {
       "voter": "V-0021",
       "precinct": 102,
-      "code": "0xd33d9545857e71505fc7fc3e307f61643b9db50cc7551fbccf9ec356c8b88b3f"
+      "code": "0x36853f5ff5fe8725d5e03f53382d14c56f52631a1c8391e9d19b06e901f3c531"
     },
     {
       "voter": "V-0022",
       "precinct": 102,
-      "code": "0x8bcde0ef75319927ff737f51cd156f7b42b78dc99e5e8c84a7a77e5804fa23d3"
+      "code": "0x69fa10f11a32ae85d1f19d85f54a55a6c4e39f27d7464c7ccb46b2746ce85905"
     },
     {
       "voter": "V-0023",
       "precinct": 102,
-      "code": "0x08a4eb9b573f7f8bb107c1d7e9b138430fde2df49886ace3f0119116e005b6e1"
+      "code": "0xe53bd785c62b9271b7cc1b1708bbebbe83a4daaba0b99f97c7b1ad4f0a238566"
     },
     {
       "voter": "V-0024",
       "precinct": 102,
-      "code": "0x74540bcfdf835b5dfc19396c3e4ea7985498c2db7272d8b86e40b193a345a0a5"
+      "code": "0x6e352b5aa80fd81492a088c312f426c3da51ce2276de695d913e13d2a0954b7e"
     },
     {
       "voter": "V-0025",
       "precinct": 102,
-      "code": "0xa7276282499e51d1f106ac1d2ee3f95c534a8cbe0976f7e4b52f8241614acaf9"
+      "code": "0x558027c91c02b63930c78adf40af40538b6e8ebba6b385f9be72281e02f8de3d"
     },
     {
       "voter": "V-0026",
       "precinct": 102,
-      "code": "0x9defcf1dfb1d05ccc331ece8d8582b07b71758b4f341adf7db3d7449e3ae0202"
+      "code": "0xcc03dbd775833d7ee43a620888cf521f4961195bf2b5227846be4ce154af2391"
     },
     {
       "voter": "V-0027",
       "precinct": 201,
-      "code": "0x65e42cfb459ba41bc4a7dd66ff12a4bcfc6abfa403610ef1317ffaaeba9f267a"
+      "code": "0x6043719af5b690f217665118d6f03bd1b357e51393971a56822c1ba91a808d5e"
     },
     {
       "voter": "V-0028",
       "precinct": 201,
-      "code": "0x4ae93284d1fbc2954ec72a401cf8f463a055688e69b4439d0a76657a82bb4ab1"
+      "code": "0x01cb687d6089f8c01f377c13240b6fa8d4dcba06f3534e02a78e464ced43eaa1"
     },
     {
       "voter": "V-0030",
       "precinct": 201,
-      "code": "0xa6f397eaad89105fcfcf8bebaab8dda5f9a46d792e014d5d71f2bc2c464bc0ea"
+      "code": "0xdbf08ee98cc1682d9a616e292bb8ab2ddff30e6bb6339a4d961c2a4faefc3f73"
     },
     {
       "voter": "V-0031",
       "precinct": 201,
-      "code": "0x71869f5a9ee264f0cb725f16c205772a352cd7b3a33d20b248cc7c9cc43072ee"
+      "code": "0x5eb69c98c214c67c528fc047caf83c71e1d299e578c07b4675469af67bdce87c"
     },
     {
       "voter": "V-0032",
       "precinct": 201,
-      "code": "0xbd52e26095bb9924f92a934ae8a2ddf37914dbffedf935ef34c890af0789f3a5"
+      "code": "0xc14efc75a1b724fc3949d5eb4bba78b08a02869be1e67584b693b03e44db1b89"
     },
     {
       "voter": "V-0034",
       "precinct": 201,
-      "code": "0x7dd4c32b61a98c0cf585a8aa60d0bdbb5769195d026197546198f43d28360733"
+      "code": "0x5d17277fdbf66936baac80610f534de105f703c85ade9ddda9c4dc8cda2277de"
     },
     {
       "voter": "V-0035",
       "precinct": 201,
-      "code": "0x6c0d098ee4fa9eeb4b2c90dc52292b53b0aee830ad694504226c2b278273b16e"
+      "code": "0xfe828fafbca331be0e1743b21d7cc60892bd2ce8c42955cffd16cc19adeaa6b9"
     },
     {
       "voter": "V-0036",
       "precinct": 201,
-      "code": "0x6a9439526b3d7a29f22da45ae32bd42617aba8d23406c8bf72906ff488c368e8"
+      "code": "0xe885ac85b2408b6b70ab4b4c7d1bc6c64434d09593132dff0998fe5443a7e127"
     },
     {
       "voter": "V-0037",
       "precinct": 201,
-      "code": "0xa60c263cd2b2a04e4e39195122986037af1b4627e4bc27bcad454a6d94eb490a"
+      "code": "0x5a9923150f4eddcb2c882b0fb5dc81545794252324e9795b214fd4ad18811f66"
     },
     {
       "voter": "V-0039",
       "precinct": 201,
-      "code": "0x8a556e4a0030dbcce42811f98f98a02b2ea2a40199de13f85ba98514fcc86ce1"
+      "code": "0xf62d3845d4b7de954f47a4fce856e905e7fef6de4e82333e20131b5c323c98ae"
     },
     {
       "voter": "V-0042",
       "precinct": 202,
-      "code": "0x83648ea402dc629d8a2bf25685a202fe189533de22a137d3ebfd718a5a2cbb9e"
+      "code": "0x51b41258455baf1f913618cb2a2c0a6bb5c0eb315433465059fdbccddb689db9"
     },
     {
       "voter": "V-0043",
       "precinct": 202,
-      "code": "0xab9beef4b4b15f21d604c64ca65270a2e81bcd112675d26747505abf08d10710"
+      "code": "0xbd5395c7cb67b44a76affdbec10b203dcef8e3bf3d36226f7825d10ebfa32f33"
     },
     {
       "voter": "V-0044",
       "precinct": 202,
-      "code": "0x070e223b504258aeff2e967fd65b31843bb064e9f4dab27784e39d8c5af0dc5d"
+      "code": "0x4678199113ebfe675a8a0c1f27963024529682e20df80e90a9158c7bc8c31969"
     },
     {
       "voter": "V-0045",
       "precinct": 202,
-      "code": "0x7e9949b7279892a66829f3e4388d6a3b3d5115d9c2587b07cfe64f967b9c9db4"
+      "code": "0xd918384ffa7a4b4a25ee8ebeb29a52a03153025b6eca4b4ea109c6141eebc7da"
     },
     {
       "voter": "V-0047",
       "precinct": 202,
-      "code": "0xe3293d45430e37b037d9f780a945912f4bece6aea380e651badee5053614b41f"
+      "code": "0xf0e0e44f4381b85e07fd1c3d0333814dfcdf9f9d58c49a6f91d033ab677d793a"
     },
     {
       "voter": "V-0048",
       "precinct": 202,
-      "code": "0x47aad355d17bc611a918a44ec3881f5b9f68affbf39af54c7ec917194d03deb8"
+      "code": "0x83c2cb0895f7bea646602c1e0598853f242dc462dfdcb0b6f4c4e2ac000c8fc3"
     },
     {
       "voter": "V-0049",
       "precinct": 202,
-      "code": "0xe98be26dedbcff48d6a8249328ad7f60c7771f1e763a8b2384dfb0b773d6a292"
+      "code": "0x8872ce473de504f4a631543c17eb17003bc9d1461020c03a5de36452804c1427"
     },
     {
       "voter": "V-0050",
       "precinct": 202,
-      "code": "0x5437ea50036cf6aea4f7a02ed692ae116f0b5430d52923101a1bdcaddcdcf897"
+      "code": "0x796cbd8f0ec613351e2c0c0fecbcb22750b1e47b1389dbd0872a6d5ee1e874f1"
     },
     {
       "voter": "V-0051",
       "precinct": 301,
-      "code": "0x4473e0f2eb053fa5a2c239e73d15ede1bf59b570f432bc9bc9fa06aa7e01d135"
+      "code": "0x7a9a82f54dfc2f4fbc6283ebe524f17ed987da725c62e3f1c6917b8ea29f7b38"
     },
     {
       "voter": "V-0053",
       "precinct": 301,
-      "code": "0xd467adc6f86ff2b184ef301bf253ed8b91f45bb5720c2ecf3154dd81912a1b80"
+      "code": "0x753434334e8e4824fc3bea3adc303e94bfdb51551959b1477674a3b1c9a1c4e5"
     },
     {
       "voter": "V-0054",
       "precinct": 301,
-      "code": "0x7aa73cd66764273eed9e6d0739c13b4543eed415199e92bb9144450b09e4d491"
+      "code": "0x8b74d5cbcde406f9ee0105c721daf563a64b8e0a8943f8711b00e0b9c8ba9836"
     },
     {
       "voter": "V-0055",
       "precinct": 301,
-      "code": "0x57a993b3ffab889195408575c703dcff8e0e8a6f144e2ec9c60633b6d88a62e2"
+      "code": "0x22def91e2ae3f7dea3494662303d1e3176172c266d3b06fdd650f96033ab1a7f"
     },
     {
       "voter": "V-0057",
       "precinct": 301,
-      "code": "0x1623fb9a3e63a0ee9386ddc2077553a9b6ebd4d1ed5333e42bfeb658447e723f"
+      "code": "0x355279724d9ef7684ef3527109f503bff482551b6cea8772651fbf9b09195ef5"
     },
     {
       "voter": "V-0058",
       "precinct": 301,
-      "code": "0xe575e063c9f2e1f8524e75d285c53e9615db0b648afbe65497f2b2b6063e02af"
+      "code": "0xe2e65da778fc0bc901c862cdeb71ecc85ffdfda19f9193710d2398d05d0270a3"
     },
     {
       "voter": "V-0059",
       "precinct": 301,
-      "code": "0xc17e3ef5a7761e63594612b2e766a093bb371d6c74b0e73b71b1461d8ae492d5"
+      "code": "0xe89e90042eec6e317e69c839ffe899f62d233b15e0240a6907f6fb6e2299eb02"
     },
     {
       "voter": "V-0060",
       "precinct": 301,
-      "code": "0x41a01cfa9c4b0511bafa7ab214da3b742425da25581a16e0f635a823ebdd936d"
+      "code": "0xf2821b59f91e08c219db3940faf3c3f82877f9daebb9f4b4b2e496ca4064374b"
     },
     {
       "voter": "V-0061",
       "precinct": 301,
-      "code": "0xb036e390f711ede919dbcf507c3f69a3bf245aeb87bee23d59216bbec7e17473"
+      "code": "0x9ea6de6090eeaec0ec760621a24b6fefd0b6f5f8f7204aedf881773f3daf29a4"
     },
     {
       "voter": "V-0062",
       "precinct": 301,
-      "code": "0x5652f6bf8534cc19fd0a5c0012375f4079fa3267e9e4755666260c789e8060a6"
+      "code": "0xf9126021e3f8677d47fadf89f71acd3c0bc549f393fb99b1deefe4d0aade1ecd"
     },
     {
       "voter": "V-0063",
       "precinct": 301,
-      "code": "0x21fa620d1a84dec25029dd8a9b76b5fdc96e4b64788554322a1133a1b849c90c"
+      "code": "0x9991f73b32a58b5bfc2e78e9333a067f62815f0363c2f653acd912e6d3c6f54d"
     },
     {
       "voter": "V-0065",
       "precinct": 301,
-      "code": "0x8452cdd5fbb7f0f3dc0f4e4295f4e2fd2e1c2dd5162d51e783a6801f89ef87c2"
+      "code": "0xee0cfe91094f59cb537d8474e7b2977ffdb34e68deb41e995053f8111f711ecb"
     }
   ],
   "missingReceipts": [
     {
       "voter": "V-0044",
       "precinct": 202,
-      "code": "0x070e223b504258aeff2e967fd65b31843bb064e9f4dab27784e39d8c5af0dc5d"
+      "code": "0x4678199113ebfe675a8a0c1f27963024529682e20df80e90a9158c7bc8c31969"
     },
     {
       "voter": "V-0045",
       "precinct": 202,
-      "code": "0x7e9949b7279892a66829f3e4388d6a3b3d5115d9c2587b07cfe64f967b9c9db4"
+      "code": "0xd918384ffa7a4b4a25ee8ebeb29a52a03153025b6eca4b4ea109c6141eebc7da"
     },
     {
       "voter": "V-0047",
       "precinct": 202,
-      "code": "0xe3293d45430e37b037d9f780a945912f4bece6aea380e651badee5053614b41f"
+      "code": "0xf0e0e44f4381b85e07fd1c3d0333814dfcdf9f9d58c49a6f91d033ab677d793a"
     },
     {
       "voter": "V-0048",
       "precinct": 202,
-      "code": "0x47aad355d17bc611a918a44ec3881f5b9f68affbf39af54c7ec917194d03deb8"
+      "code": "0x83c2cb0895f7bea646602c1e0598853f242dc462dfdcb0b6f4c4e2ac000c8fc3"
     },
     {
       "voter": "V-0049",
       "precinct": 202,
-      "code": "0xe98be26dedbcff48d6a8249328ad7f60c7771f1e763a8b2384dfb0b773d6a292"
+      "code": "0x8872ce473de504f4a631543c17eb17003bc9d1461020c03a5de36452804c1427"
     },
     {
       "voter": "V-0050",
       "precinct": 202,
-      "code": "0x5437ea50036cf6aea4f7a02ed692ae116f0b5430d52923101a1bdcaddcdcf897"
+      "code": "0x796cbd8f0ec613351e2c0c0fecbcb22750b1e47b1389dbd0872a6d5ee1e874f1"
     }
   ],
   "tally": {
@@ -1457,7 +1457,7 @@
     }
   ],
   "audit": {
-    "seed": "0xd45ee2a5b1ed41426ce81231cf6aef7afa8131b947c7c2222d64b4980a2b24a4",
+    "seed": "0x7906763119ca30934b58e12e6629008f543b163b20eab1664ffadfc5c8bef3fe",
     "sampleSize": 42,
     "riskLimit": 0.05,
     "comparisons": [
@@ -1465,335 +1465,335 @@
         "sample": 0,
         "index": 47,
         "precinct": 301,
-        "code": "0xc17e3ef5a7761e63594612b2e766a093bb371d6c74b0e73b71b1461d8ae492d5",
+        "code": "0xe89e90042eec6e317e69c839ffe899f62d233b15e0240a6907f6fb6e2299eb02",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 1,
-        "index": 7,
-        "precinct": 101,
-        "code": "0xc5ad7a84119f45b864492a796d59ea13c043b543664de70253d9174af76aed63",
+        "index": 21,
+        "precinct": 102,
+        "code": "0x6e352b5aa80fd81492a088c312f426c3da51ce2276de695d913e13d2a0954b7e",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 2,
-        "index": 36,
-        "precinct": 202,
-        "code": "0xb88ac617ec2aaa1e1c49d76d04497c04515f621ad0590b4990fc0670df99d3bb",
+        "index": 51,
+        "precinct": 301,
+        "code": "0x9991f73b32a58b5bfc2e78e9333a067f62815f0363c2f653acd912e6d3c6f54d",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 3,
-        "index": 1,
-        "precinct": 101,
-        "code": "0x61a806b1b3becf88a20fddace032130c88a94307b6ee8d1cb6fd884525e7d3dd",
+        "index": 24,
+        "precinct": 201,
+        "code": "0x6043719af5b690f217665118d6f03bd1b357e51393971a56822c1ba91a808d5e",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 4,
-        "index": 12,
-        "precinct": 102,
-        "code": "0xfe4c59a44465d3fc6458ceca724b1bb45b5c8573c105f0de94d2d1056a9c52fa",
+        "index": 51,
+        "precinct": 301,
+        "code": "0x9991f73b32a58b5bfc2e78e9333a067f62815f0363c2f653acd912e6d3c6f54d",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 5,
-        "index": 43,
-        "precinct": 301,
-        "code": "0x7aa73cd66764273eed9e6d0739c13b4543eed415199e92bb9144450b09e4d491",
+        "index": 22,
+        "precinct": 102,
+        "code": "0x558027c91c02b63930c78adf40af40538b6e8ebba6b385f9be72281e02f8de3d",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 6,
-        "index": 10,
-        "precinct": 101,
-        "code": "0x4ce7e5539aba7246e4481842b558d3a0a3cf037692d88182cf8207f8c6b4b45e",
+        "index": 44,
+        "precinct": 301,
+        "code": "0x22def91e2ae3f7dea3494662303d1e3176172c266d3b06fdd650f96033ab1a7f",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 7,
-        "index": 2,
+        "index": 7,
         "precinct": 101,
-        "code": "0xa5391b143e8b1238e234e8c24383739914bfc3468e117348a2180848a6b581a0",
+        "code": "0x22d239724cff1410d9935cebcb63cee68d5cc197db474a3c7452b8970bbafb6b",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 8,
-        "index": 38,
+        "index": 36,
         "precinct": 202,
-        "code": "0x0a9ef31128a2c40a459bdc9a9afee274c2a1e69e01eb8c37ac65100faf1fdadc",
+        "code": "0x255a9c869c70b2ef99f85595ba80d16ac80815593fea109d5c4add8fe3678ad6",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 9,
-        "index": 15,
-        "precinct": 102,
-        "code": "0x09492f0648561a4b31b00832f64084dee3e48541be3c37997e2a8a4b5bfe9308",
+        "index": 26,
+        "precinct": 201,
+        "code": "0xdbf08ee98cc1682d9a616e292bb8ab2ddff30e6bb6339a4d961c2a4faefc3f73",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 10,
-        "index": 43,
-        "precinct": 301,
-        "code": "0x7aa73cd66764273eed9e6d0739c13b4543eed415199e92bb9144450b09e4d491",
+        "index": 37,
+        "precinct": 202,
+        "code": "0xd76a4d848f7ba5c131f6152660b4a0391276c85791491fb1e7d154d0e0d5bfb6",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 11,
-        "index": 50,
-        "precinct": 301,
-        "code": "0x5652f6bf8534cc19fd0a5c0012375f4079fa3267e9e4755666260c789e8060a6",
+        "index": 38,
+        "precinct": 202,
+        "code": "0xc3b7d009e8b2a1ec9b15910841483b1fbfc9ab4d0fd498462ca24e7d6cdc40a7",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 12,
-        "index": 51,
-        "precinct": 301,
-        "code": "0x21fa620d1a84dec25029dd8a9b76b5fdc96e4b64788554322a1133a1b849c90c",
+        "index": 6,
+        "precinct": 101,
+        "code": "0x9cb5f9a0ddac1fc71be9a294ecb7c4243d7d42194fc7918e4c3769ebcb6de10b",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 13,
-        "index": 9,
-        "precinct": 101,
-        "code": "0xe060aad55a365aa99ad33a8d95f088e6c612b4c28b8ba9b184a706be4ab5d3b2",
+        "index": 50,
+        "precinct": 301,
+        "code": "0xf9126021e3f8677d47fadf89f71acd3c0bc549f393fb99b1deefe4d0aade1ecd",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 14,
-        "index": 10,
-        "precinct": 101,
-        "code": "0x4ce7e5539aba7246e4481842b558d3a0a3cf037692d88182cf8207f8c6b4b45e",
+        "index": 22,
+        "precinct": 102,
+        "code": "0x558027c91c02b63930c78adf40af40538b6e8ebba6b385f9be72281e02f8de3d",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 15,
-        "index": 49,
-        "precinct": 301,
-        "code": "0xb036e390f711ede919dbcf507c3f69a3bf245aeb87bee23d59216bbec7e17473",
+        "index": 8,
+        "precinct": 101,
+        "code": "0x9d7cc0a05204ef6412dc2d4cef7069d249aac9ce87b0be0da7449f26f2948141",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 16,
-        "index": 0,
-        "precinct": 101,
-        "code": "0xba8a6830c20871ac73326f608c58823fcd5fadf1c0ad998228cb9cbef85dade9",
+        "index": 23,
+        "precinct": 102,
+        "code": "0xcc03dbd775833d7ee43a620888cf521f4961195bf2b5227846be4ce154af2391",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 17,
-        "index": 0,
-        "precinct": 101,
-        "code": "0xba8a6830c20871ac73326f608c58823fcd5fadf1c0ad998228cb9cbef85dade9",
+        "index": 26,
+        "precinct": 201,
+        "code": "0xdbf08ee98cc1682d9a616e292bb8ab2ddff30e6bb6339a4d961c2a4faefc3f73",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 18,
-        "index": 26,
-        "precinct": 201,
-        "code": "0xa6f397eaad89105fcfcf8bebaab8dda5f9a46d792e014d5d71f2bc2c464bc0ea",
+        "index": 46,
+        "precinct": 301,
+        "code": "0xe2e65da778fc0bc901c862cdeb71ecc85ffdfda19f9193710d2398d05d0270a3",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 19,
-        "index": 44,
-        "precinct": 301,
-        "code": "0x57a993b3ffab889195408575c703dcff8e0e8a6f144e2ec9c60633b6d88a62e2",
+        "index": 8,
+        "precinct": 101,
+        "code": "0x9d7cc0a05204ef6412dc2d4cef7069d249aac9ce87b0be0da7449f26f2948141",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 20,
-        "index": 7,
-        "precinct": 101,
-        "code": "0xc5ad7a84119f45b864492a796d59ea13c043b543664de70253d9174af76aed63",
+        "index": 50,
+        "precinct": 301,
+        "code": "0xf9126021e3f8677d47fadf89f71acd3c0bc549f393fb99b1deefe4d0aade1ecd",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 21,
-        "index": 52,
-        "precinct": 301,
-        "code": "0x8452cdd5fbb7f0f3dc0f4e4295f4e2fd2e1c2dd5162d51e783a6801f89ef87c2",
+        "index": 34,
+        "precinct": 202,
+        "code": "0x51b41258455baf1f913618cb2a2c0a6bb5c0eb315433465059fdbccddb689db9",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 22,
-        "index": 47,
-        "precinct": 301,
-        "code": "0xc17e3ef5a7761e63594612b2e766a093bb371d6c74b0e73b71b1461d8ae492d5",
+        "index": 34,
+        "precinct": 202,
+        "code": "0x51b41258455baf1f913618cb2a2c0a6bb5c0eb315433465059fdbccddb689db9",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 23,
-        "index": 28,
-        "precinct": 201,
-        "code": "0xbd52e26095bb9924f92a934ae8a2ddf37914dbffedf935ef34c890af0789f3a5",
+        "index": 20,
+        "precinct": 102,
+        "code": "0xe53bd785c62b9271b7cc1b1708bbebbe83a4daaba0b99f97c7b1ad4f0a238566",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 24,
-        "index": 50,
-        "precinct": 301,
-        "code": "0x5652f6bf8534cc19fd0a5c0012375f4079fa3267e9e4755666260c789e8060a6",
+        "index": 15,
+        "precinct": 102,
+        "code": "0xfc32ce3c57a606d5ba15daa00777f1868a11e94cb946d4418acb834599bdd15d",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 25,
-        "index": 6,
-        "precinct": 101,
-        "code": "0x23e1199b74c34ad339b459cbeb178325659d4c11e6388c5d51485f15baf0fab9",
+        "index": 28,
+        "precinct": 201,
+        "code": "0xc14efc75a1b724fc3949d5eb4bba78b08a02869be1e67584b693b03e44db1b89",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 26,
-        "index": 21,
-        "precinct": 102,
-        "code": "0x74540bcfdf835b5dfc19396c3e4ea7985498c2db7272d8b86e40b193a345a0a5",
+        "index": 52,
+        "precinct": 301,
+        "code": "0xee0cfe91094f59cb537d8474e7b2977ffdb34e68deb41e995053f8111f711ecb",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 27,
-        "index": 41,
-        "precinct": 301,
-        "code": "0x4473e0f2eb053fa5a2c239e73d15ede1bf59b570f432bc9bc9fa06aa7e01d135",
+        "index": 32,
+        "precinct": 201,
+        "code": "0x5a9923150f4eddcb2c882b0fb5dc81545794252324e9795b214fd4ad18811f66",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 28,
-        "index": 19,
-        "precinct": 102,
-        "code": "0x8bcde0ef75319927ff737f51cd156f7b42b78dc99e5e8c84a7a77e5804fa23d3",
+        "index": 33,
+        "precinct": 201,
+        "code": "0xf62d3845d4b7de954f47a4fce856e905e7fef6de4e82333e20131b5c323c98ae",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 29,
-        "index": 0,
-        "precinct": 101,
-        "code": "0xba8a6830c20871ac73326f608c58823fcd5fadf1c0ad998228cb9cbef85dade9",
+        "index": 46,
+        "precinct": 301,
+        "code": "0xe2e65da778fc0bc901c862cdeb71ecc85ffdfda19f9193710d2398d05d0270a3",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 30,
-        "index": 27,
-        "precinct": 201,
-        "code": "0x71869f5a9ee264f0cb725f16c205772a352cd7b3a33d20b248cc7c9cc43072ee",
+        "index": 37,
+        "precinct": 202,
+        "code": "0xd76a4d848f7ba5c131f6152660b4a0391276c85791491fb1e7d154d0e0d5bfb6",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 31,
-        "index": 25,
-        "precinct": 201,
-        "code": "0x4ae93284d1fbc2954ec72a401cf8f463a055688e69b4439d0a76657a82bb4ab1",
+        "index": 40,
+        "precinct": 202,
+        "code": "0xc489a89ec152abcd284b85948b6ca69af30022c611909421677c570375887495",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 32,
-        "index": 8,
-        "precinct": 101,
-        "code": "0x563142434fb5f79c8699d173c5b06f570c598b26a38f07ffba494888c2a63f3e",
+        "index": 38,
+        "precinct": 202,
+        "code": "0xc3b7d009e8b2a1ec9b15910841483b1fbfc9ab4d0fd498462ca24e7d6cdc40a7",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 33,
-        "index": 44,
-        "precinct": 301,
-        "code": "0x57a993b3ffab889195408575c703dcff8e0e8a6f144e2ec9c60633b6d88a62e2",
+        "index": 1,
+        "precinct": 101,
+        "code": "0x5720cfc28ae978c33ec9cea9ae1991c9804a613b8791585a56cd401528e96b6d",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 34,
-        "index": 13,
-        "precinct": 102,
-        "code": "0x314e83b9b5b1e9a8701ecec652f51047b8fa4b51994b04b52893c01089e392e6",
+        "index": 0,
+        "precinct": 101,
+        "code": "0x0c0b306ea5ed4fcc5fe22edcfdf5fae33e24322a4d55f656fffdd1c9e55f953f",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 35,
-        "index": 51,
-        "precinct": 301,
-        "code": "0x21fa620d1a84dec25029dd8a9b76b5fdc96e4b64788554322a1133a1b849c90c",
+        "index": 20,
+        "precinct": 102,
+        "code": "0xe53bd785c62b9271b7cc1b1708bbebbe83a4daaba0b99f97c7b1ad4f0a238566",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 36,
-        "index": 33,
+        "index": 28,
         "precinct": 201,
-        "code": "0x8a556e4a0030dbcce42811f98f98a02b2ea2a40199de13f85ba98514fcc86ce1",
+        "code": "0xc14efc75a1b724fc3949d5eb4bba78b08a02869be1e67584b693b03e44db1b89",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 37,
-        "index": 26,
-        "precinct": 201,
-        "code": "0xa6f397eaad89105fcfcf8bebaab8dda5f9a46d792e014d5d71f2bc2c464bc0ea",
+        "index": 22,
+        "precinct": 102,
+        "code": "0x558027c91c02b63930c78adf40af40538b6e8ebba6b385f9be72281e02f8de3d",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 38,
-        "index": 30,
-        "precinct": 201,
-        "code": "0x6c0d098ee4fa9eeb4b2c90dc52292b53b0aee830ad694504226c2b278273b16e",
+        "index": 12,
+        "precinct": 102,
+        "code": "0xf97f887de783f558d31f5e5b0b6692e0c70f2bbed9d0dbcfdd8aafc89665aba4",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 39,
-        "index": 9,
-        "precinct": 101,
-        "code": "0xe060aad55a365aa99ad33a8d95f088e6c612b4c28b8ba9b184a706be4ab5d3b2",
+        "index": 14,
+        "precinct": 102,
+        "code": "0x6b054a76eb780c8d263e11805d1c16a1095b1085127463df36fd321c304da9a1",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 40,
-        "index": 4,
-        "precinct": 101,
-        "code": "0xdaaa47383de48eb39e29b5297e9a10f22d53f75bbc55cbbbcf6fa39e0ea51b8e",
+        "index": 37,
+        "precinct": 202,
+        "code": "0xd76a4d848f7ba5c131f6152660b4a0391276c85791491fb1e7d154d0e0d5bfb6",
         "paperFound": true,
         "discrepancy": 0
       },
       {
         "sample": 41,
-        "index": 42,
-        "precinct": 301,
-        "code": "0xd467adc6f86ff2b184ef301bf253ed8b91f45bb5720c2ecf3154dd81912a1b80",
+        "index": 2,
+        "precinct": 101,
+        "code": "0xdb40af0b7057d33587b7961fdd52cc885e1f9f529db7398a99487038064bd69f",
         "paperFound": true,
         "discrepancy": 0
       }
@@ -1801,7 +1801,7 @@
     "outcome": "FullHandCount"
   },
   "certification": {
-    "reportHash": "0xd52e1b39891c5707501aad01d632f2ff78f8dfff954ccb1bc0f5dcf42bdf4ff4",
+    "reportHash": "0x80a4e636762f808a574b6b28b669930c432cb1d5800c352a0179f0e317d4494b",
     "phase": "Certified"
   }
 }
