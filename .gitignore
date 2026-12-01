@@ -1,0 +1,10 @@
+node_modules/
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+gas-report.txt
+zk-artifacts/
+deployments/hardhat.json
+.env

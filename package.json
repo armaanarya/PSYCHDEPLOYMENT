@@ -1,0 +1,24 @@
+{
+  "name": "national-voting-protocol",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "zk": "node scripts/fetch-zk-artifacts.js 16",
+    "deploy": "hardhat run scripts/deploy.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@noble/curves": "^1.9.7",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@semaphore-protocol/contracts": "^4.14.5",
+    "@semaphore-protocol/core": "^4.14.5",
+    "hardhat": "^2.30.0",
+    "solc": "^0.8.28"
+  }
+}

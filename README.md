@@ -1,0 +1,77 @@
+# National voting protocol: testnet contracts
+
+This is the smart-contract layer of a verification and audit system for paper-based elections. It is the testnet prototype for a Presidential SI Challenge entry in the Trailblazer track. Paper ballots stay the official record. The chain is a public, append-only record that anyone can check. Only election offices can write to it, anyone can read it, and it is built to run on a rollup that settles to Ethereum.
+
+It covers the five contracts the architecture doc marks for testnet. The voter and election-office scripts and the five-agent audit swarm are not built yet. They will run against these contracts.
+
+## The five contracts
+
+| Contract | Flow phase | What it does |
+|---|---|---|
+| `ElectionRegistry` | 1. Set up, 7. Certify | Creates elections, accredits county offices, maps precincts to counties and moves the election through its phases. Trustees build the election key here with a k-of-n distributed key generation, so nobody ever holds the whole secret. The bipartisan board signs certification here. |
+| `VoterListRoot` | 2. Enroll | Each county posts the Merkle root of its list of voter commitments. It never posts names, ID numbers or SSNs, hashed or otherwise. Every update logs how many entries were added and removed, which is what the roll watcher reads. Roots freeze when voting starts. |
+| `BallotBoard` | 4. Post | Append-only encrypted ballots. In official elections, county offices post scanner exports after polls close. Each tracking code chains to the previous ballot in its precinct, so a dropped ballot breaks every later receipt. The board keeps a running encrypted sum per candidate. |
+| `TallyVerifier` | 5. Tally | Trustees post decryption shares of the encrypted sum, each with a Chaum-Pedersen proof. With k shares, anyone submits the counts and the contract checks them. No single ballot is ever decrypted. |
+| `AuditSeed` | 6. Audit | Board members commit to secrets and then reveal them, which builds the public random seed for the risk-limiting audit. The contract computes which ballots are sampled, so an office can't pick its own. Offices record each paper-versus-record comparison. |
+
+`SemaphoreVerifier` comes straight from `@semaphore-protocol/contracts`. I reused it instead of writing new ZK code.
+
+## Rules the code enforces
+
+- AI agents hold no role in any contract. A test checks that an agent address can't post, check in or change phase.
+- Phases only move forward. Each step checks that the previous phase's work is done. Tally waits for every precinct to close, and Audit waits for a verified tally.
+- Nothing posts during Voting in official mode. Voting machines stay air-gapped, as VVSG 2.0 requires.
+- Certification needs a closed audit and a board quorum that signed the same report hash. That report lists every agent flag and the board's decision on it.
+- Official elections must audit paper. Pilot mode skips the paper audit, and it is only for ASB or YBA chapter elections.
+
+## Pilot mode (ZK eligibility)
+
+In pilot elections a voter's app posts its own encrypted ballot with a Semaphore v4 proof. The proof shows the voter is on their county's list without saying which entry. The nullifier is scoped to the election, so one identity votes once across every county. The proof's message is a hash of the ballot, so nobody can lift a proof and attach it to a different ballot.
+
+## Cryptography, in plain terms
+
+Ballots use exponential ElGamal on the BN254 curve, the curve the EVM has precompiles for. It is the same family of scheme ElectionGuard uses. Encrypted ballots add up without being decrypted. Trustees then decrypt only the sum, and the contract checks each step with the precompiles.
+
+What the contracts do not check on-chain: that every ballot encrypts exactly one 0-or-1 choice. Each ballot carries a `validityProof` field for that. The proof auditor agent and any outside verifier will check those proofs off-chain with separately written code. The tally contract still rejects totals larger than the ballot count.
+
+`lib/crypto.js` is the JavaScript side. It builds the same proof transcripts the contracts hash.
+
+## Run it
+
+```bash
+npm install
+node scripts/fetch-zk-artifacts.js 16   # Semaphore proving files, from npm
+npx hardhat test                        # 36 tests
+npx hardhat run scripts/deploy.js       # local deploy
+```
+
+Hardhat compiles with the `solc` npm package, so it works on networks that block the normal compiler download.
+
+### Deploy to a public L2 testnet
+
+Get Sepolia test ETH bridged to Arbitrum Sepolia or OP Sepolia on a wallet used only for this. Then, on your own machine:
+
+```bash
+DEPLOYER_KEY=0x... npx hardhat run scripts/deploy.js --network arbitrumSepolia
+```
+
+Addresses land in `deployments/<network>.json`. The deployer becomes the simulated state election office. Never commit the key.
+
+## Measured gas (local Hardhat, 3 candidates)
+
+| Action | Gas |
+|---|---|
+| Post a batch of 6 ballots (`postBatch`) | about 476k to 872k, roughly 100k per ballot |
+| Pilot ballot with ZK proof (`castPilot`) | about 440k to 680k |
+| Trustee decryption share (`postDecryptionShare`) | about 200k to 380k |
+| Verify and accept the tally (`finalize`) | about 220k to 330k |
+| Record one audit comparison | about 143k |
+
+## Known gaps, stated up front
+
+- The trustee key generation has no complaint round. If a dealer sends a trustee a bad share, the trustee detects it off-chain but can't contest it on-chain yet.
+- One contest per election, up to 8 candidates.
+- One scanner chain per precinct.
+- Voters can't yet challenge the scanner's encryption (a Benaloh challenge). The paper audit is what catches a scanner that encrypts the wrong choice.
+- The seed survives one honest board member. A member who withholds a reveal can force a choice between two seeds, and the chain shows who withheld.
+- No contract has been audited by a professional. This is a testnet prototype, not something to run a real election on.
