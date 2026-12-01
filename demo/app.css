@@ -23,7 +23,7 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 160px; }
 body {
   margin: 0;
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
