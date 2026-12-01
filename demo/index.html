@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Election verification demo (fake data)</title>
+<style>
+  :root {
+    --ink: #1c2430; --quiet: #5b6676; --line: #dde3ea; --bg: #f6f8fa; --card: #fff;
+    --accent: #2f5f98; --ok: #2c7a4b; --warn: #a3541b; --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  p { margin: 0 0 8px; }
+  .quiet { color: var(--quiet); }
+  .small { font-size: 13px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-top: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid > section { margin-top: 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .banner { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: #fff4e8; border: 1px solid #f0d2b4; }
+  .banner.none { background: #edf6f0; border-color: #c4e2cf; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--quiet); font-weight: 600; font-size: 13px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .diff-bad { color: var(--bad); font-weight: 600; }
+  .timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .phase { border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 13px; }
+  .phase.done { border-color: #b9cde3; background: #eef4fb; }
+  .phase.current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .phase b { display: block; font-size: 13px; }
+  .bar { height: 22px; background: #e8eef5; border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .tag.ok { background: #e3f2e8; color: var(--ok); }
+  .tag.bad { background: #fbe7e5; color: var(--bad); }
+  .tag.warn { background: #fbefe2; color: var(--warn); }
+  input[type=text] { flex: 1; min-width: 280px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: 13px ui-monospace, Menlo, monospace; }
+  button { padding: 8px 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; font: inherit; cursor: pointer; }
+  button.link { background: none; color: var(--accent); border: none; padding: 2px 0; font-size: 13px; text-decoration: underline; }
+  .result { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg); }
+  .flag { border: 1px solid #f0c9c5; background: #fff8f7; border-radius: 8px; padding: 12px; margin-top: 10px; }
+  .flow { font-weight: 600; color: var(--bad); }
+  ul { margin: 6px 0 0 18px; padding: 0; }
+  .err { color: var(--bad); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .timeline { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Election verification demo</h1>
+  <p class="quiet">Fake data on a local test chain. Paper ballots are the official record. This page only reads the public chain at <span class="mono">127.0.0.1:8545</span>.</p>
+  <div id="status" class="quiet small">Loading...</div>
+  <div id="planted"></div>
+
+  <section>
+    <h2>Phase timeline</h2>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <section>
+    <h2>Ballots posted vs check-ins</h2>
+    <p class="quiet small">Ballot counts come from the ballot board. Check-ins come from each county's poll book.</p>
+    <table id="precincts"></table>
+  </section>
+
+  <section>
+    <h2>Look up your tracking code</h2>
+    <p class="quiet small">The code on your receipt shows your ballot is on the board. It never shows who you voted for.</p>
+    <div class="row">
+      <input id="code" type="text" placeholder="0x... tracking code from your receipt">
+      <button id="lookup">Look up</button>
+    </div>
+    <div class="small quiet" style="margin-top:6px">Try a receipt from this run: <span id="samples"></span></div>
+    <div id="lookupResult"></div>
+  </section>
+
+  <div class="grid" style="margin-top:16px">
+    <section>
+      <h2>Tally</h2>
+      <div id="tally"></div>
+    </section>
+    <section>
+      <h2>Flags</h2>
+      <div id="flags"></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Risk-limiting audit</h2>
+    <div id="audit"></div>
+  </section>
+
+  <section>
+    <h2>Certification</h2>
+    <div id="cert"></div>
+  </section>
+</main>
+
+<script src="/demo/vendor/ethers.umd.min.js"></script>
+<script>
+const PHASES = ["Setup", "Enrollment", "Voting", "Posting", "Tally", "Audit", "Certified"];
+const ABI = {
+  registry: [
+    "function electionCount() view returns (uint256)",
+    "function phase(uint256) view returns (uint8)",
+    "function countyOfPrecinct(uint256,uint32) view returns (uint32)",
+    "function electionInfo(uint256) view returns (tuple(string name, bytes32 ballotStyleHash, uint8 mode, uint8 phase, uint8 numCandidates, uint8 threshold, uint8 trusteeCount, uint8 commitmentsPosted, uint8 boardQuorum, bool keyReady, uint64 createdAt, bytes32 certifiedReport, tuple(uint256 x, uint256 y) electionKey))",
+    "event PhaseAdvanced(uint256 indexed id, uint8 from, uint8 to, uint256 timestamp)",
+  ],
+  board: [
+    "function ballotCount(uint256) view returns (uint256)",
+    "function precinctState(uint256,uint32) view returns (bytes32 head, uint64 posted, uint64 checkins, bool checkinsPosted, bool closed)",
+    "function lookup(uint256,bytes32) view returns (bool found, uint256 globalIndex, uint32 precinctId)",
+  ],
+  tally: [
+    "function isFinalized(uint256) view returns (bool)",
+    "function result(uint256) view returns (uint256[])",
+    "function submittedTrustees(uint256) view returns (uint8[])",
+  ],
+  seed: [
+    "function seed(uint256) view returns (bytes32)",
+    "function plan(uint256) view returns (uint32 sampleSize, uint16 riskLimitBps, bool set)",
+    "function outcome(uint256) view returns (uint8)",
+    "function discrepancyCounts(uint256) view returns (uint256[5])",
+    "event ComparisonRecorded(uint256 indexed id, uint256 indexed sampleNumber, uint256 ballotIndex, bytes32 trackingCode, int8 discrepancy, bytes32 evidenceHash)",
+  ],
+};
+const OUTCOMES = ["Not closed", "Risk limit met", "Full hand count", "Pilot, no paper"];
+const short = (h) => h.slice(0, 10) + "..." + h.slice(-6);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+
+async function main() {
+  const [dep, log] = await Promise.all([
+    fetch("/deployments/localhost.json").then((r) => r.json()),
+    fetch("/demo/out/latest.json").then((r) => r.json()),
+  ]);
+  const provider = new ethers.JsonRpcProvider("http://127.0.0.1:8545");
+  const registry = new ethers.Contract(dep.contracts.ElectionRegistry, ABI.registry, provider);
+  const board = new ethers.Contract(dep.contracts.BallotBoard, ABI.board, provider);
+  const tally = new ethers.Contract(dep.contracts.TallyVerifier, ABI.tally, provider);
+  const seed = new ethers.Contract(dep.contracts.AuditSeed, ABI.seed, provider);
+  const id = await registry.electionCount();
+  const info = await registry.electionInfo(id);
+  const phase = Number(info.phase);
+  const net = await provider.getNetwork();
+
+  $("title").textContent = info.name;
+  $("status").innerHTML = `Election #${id} &middot; chain ${net.chainId} &middot; phase <b>${PHASES[phase]}</b> &middot; registry <span class="mono">${short(dep.contracts.ElectionRegistry)}</span>`;
+  const p = log.planted;
+  $("planted").innerHTML = p
+    ? `<div class="banner"><b>Demo setting: attack planted.</b> ${esc(p.detail)} in precinct ${p.precinct}. The page shows whether the checks caught it.</div>`
+    : `<div class="banner none"><b>Demo setting: no attack planted.</b> An honest run, for comparison.</div>`;
+
+  // timeline
+  const evs = await registry.queryFilter(registry.filters.PhaseAdvanced(id));
+  const reachedAt = { 0: Number(info.createdAt) };
+  for (const e of evs) reachedAt[Number(e.args.to)] = Number(e.args.timestamp);
+  $("timeline").innerHTML = PHASES.map((name, i) => {
+    const cls = i < phase ? "done" : i === phase ? "current done" : "";
+    const t = reachedAt[i] ? new Date(reachedAt[i] * 1000).toLocaleTimeString() : "not yet";
+    return `<div class="phase ${cls}"><b>${i + 1}. ${name}</b><span class="quiet">${t}</span></div>`;
+  }).join("");
+
+  // precincts
+  let rows = `<tr><th>County</th><th>Precinct</th><th class="num">Check-ins</th><th class="num">Ballots posted</th><th class="num">Difference</th><th>Chain head</th><th>Status</th></tr>`;
+  for (const c of log.election.counties) {
+    for (const pid of c.precincts) {
+      const st = await board.precinctState(id, pid);
+      const d = Number(st.posted) - Number(st.checkins);
+      rows += `<tr><td>${esc(c.name)}</td><td>${pid}</td><td class="num">${st.checkins}</td><td class="num">${st.posted}</td>
+        <td class="num ${d ? "diff-bad" : ""}">${d > 0 ? "+" + d : d}</td><td class="mono">${short(st.head)}</td>
+        <td>${st.closed ? '<span class="tag ok">closed</span>' : '<span class="tag warn">open</span>'}</td></tr>`;
+    }
+  }
+  $("precincts").innerHTML = rows;
+
+  // lookup
+  const missing = new Set((log.missingReceipts || []).map((r) => r.code));
+  const samples = [log.receipts[0], log.receipts[Math.floor(log.receipts.length / 2)]];
+  if (log.missingReceipts && log.missingReceipts.length) samples.push(log.missingReceipts[0]);
+  $("samples").innerHTML = samples.map((r) => `<button class="link" data-code="${r.code}">${r.voter}, precinct ${r.precinct}</button>`).join(" &middot; ");
+  document.querySelectorAll("[data-code]").forEach((b) => b.addEventListener("click", () => { $("code").value = b.dataset.code; doLookup(); }));
+  async function doLookup() {
+    const code = $("code").value.trim();
+    if (!ethers.isHexString(code, 32)) { $("lookupResult").innerHTML = `<div class="result err">That is not a 32-byte tracking code.</div>`; return; }
+    const r = await board.lookup(id, code);
+    $("lookupResult").innerHTML = r.found
+      ? `<div class="result"><span class="tag ok">Found</span> Ballot #${Number(r.globalIndex) + 1} on the board, precinct ${r.precinctId}. Your ballot was posted and counted in the encrypted total.</div>`
+      : `<div class="result"><span class="tag bad">Not found</span> This code is not on the board. Report it: the posting check uses missing receipts as evidence.</div>`;
+  }
+  $("lookup").addEventListener("click", doLookup);
+
+  // tally
+  const done = await tally.isFinalized(id);
+  if (done) {
+    const counts = (await tally.result(id)).map(Number);
+    const used = (await tally.submittedTrustees(id)).map(Number).slice(0, Number(info.threshold));
+    const max = Math.max(...counts, 1);
+    $("tally").innerHTML =
+      counts.map((n, j) => `<div style="margin-bottom:8px"><div class="row" style="justify-content:space-between"><span>${esc(log.election.candidates[j])}</span><b>${n}</b></div><div class="bar"><div style="width:${(100 * n) / max}%"></div></div></div>`).join("") +
+      `<p style="margin-top:10px"><span class="tag ok">Verified on-chain</span></p>
+       <p class="small quiet">Trustees ${used.join(" and ")} of ${info.trusteeCount} decrypted only the total. The contract checked the counts against the encrypted sum of ${await board.ballotCount(id)} ballots before accepting them.</p>`;
+  } else {
+    $("tally").innerHTML = `<p class="quiet">Not tallied yet.</p>`;
+  }
+
+  // flags
+  const det = log.detection;
+  let fh = `<p class="small quiet">Placeholder checks stand in for the AI agents until the swarm is built. A flag counts only when two checks built differently agree.</p><ul class="small">` +
+    det.results.map((r) => `<li><b>${esc(r.name)}</b> <span class="quiet">(${esc(r.builtAs)})</span>: ${r.findings.length} finding(s)</li>`).join("") + `</ul>`;
+  if (!det.flags.length) fh += `<div class="result"><span class="tag ok">No flags</span> Neither check found a problem the other confirms.</div>`;
+  for (const f of det.flags) {
+    const dec = (log.boardDecisions || []).find((d) => d.precinct === f.precinct && d.kind === f.kind);
+    fh += `<div class="flag"><b>${esc(f.kind.replace("-", " "))} in precinct ${f.precinct}</b>
+      <ul class="small">${f.agreeing.map((a) => `<li>${esc(a.check)}: ${esc(a.detail)}</li>`).join("")}</ul>
+      <p class="flow" style="margin-top:8px">Two checks agree &rarr; sent to human board</p>
+      ${dec ? `<p class="small">Board decision: ${esc(dec.decision)} <span class="quiet">(${esc(dec.decidedBy)})</span></p>` : ""}</div>`;
+  }
+  for (const s of det.singles || []) fh += `<p class="small quiet" style="margin-top:8px">One check only, not a flag: ${esc(s.kind)} in precinct ${s.precinct}</p>`;
+  $("flags").innerHTML = fh;
+
+  // audit
+  const s = await seed.seed(id);
+  if (s !== ethers.ZeroHash) {
+    const pl = await seed.plan(id);
+    const comps = await seed.queryFilter(seed.filters.ComparisonRecorded(id));
+    const oc = Number(await seed.outcome(id));
+    let t = `<p class="small">Public seed <span class="mono">${short(s)}</span>, built from the board members' revealed secrets. The contract picks each sampled ballot from the seed, so no office chooses which ballots get checked.</p>
+      <p class="small">Sample size ${pl.sampleSize}, risk limit ${(Number(pl.riskLimitBps) / 100).toFixed(0)}%. Outcome: <b>${OUTCOMES[oc]}</b></p>
+      <table><tr><th>#</th><th>Ballot</th><th>Tracking code</th><th>Paper vs record</th></tr>`;
+    for (const c of comps.sort((a, b) => Number(a.args.sampleNumber) - Number(b.args.sampleNumber))) {
+      const d = Number(c.args.discrepancy);
+      t += `<tr><td>${Number(c.args.sampleNumber) + 1}</td><td>${Number(c.args.ballotIndex) + 1}</td><td class="mono">${short(c.args.trackingCode)}</td>
+        <td>${d === 0 ? '<span class="tag ok">matches</span>' : `<span class="tag bad">discrepancy ${d > 0 ? "+" : ""}${d}</span>`}</td></tr>`;
+    }
+    $("audit").innerHTML = t + "</table>";
+  } else {
+    $("audit").innerHTML = `<p class="quiet">The audit seed is not public yet.</p>`;
+  }
+
+  // certification
+  if (phase === 6) {
+    const hand = log.audit.outcome === "FullHandCount";
+    $("cert").innerHTML = `<p><span class="tag ok">Certified</span> The bipartisan board approved report <span class="mono">${short(info.certifiedReport)}</span> and the state certified.</p>
+      <p class="small quiet">${hand ? `Certified on the hand count of the paper: ${log.paperCounts.map((n, j) => esc(log.election.candidates[j]) + " " + n).join(", ")}. The paper wins any dispute with the ledger.` : "Certified on the verified tally after the audit confirmed it."}</p>`;
+  } else {
+    $("cert").innerHTML = `<p class="quiet">Not certified yet.</p>`;
+  }
+}
+
+main().catch((e) => {
+  $("status").innerHTML = `<span class="err">Could not load: ${esc(e.message)}. Is <span class="mono">npm run demo</span> running?</span>`;
+  console.error(e);
+});
+</script>
+</body>
+</html>

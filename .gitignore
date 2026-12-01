@@ -8,3 +8,6 @@ gas-report.txt
 zk-artifacts/
 deployments/hardhat.json
 .env
+deployments/localhost.json
+demo/out/*.log
+demo/out/latest.json

@@ -47,6 +47,34 @@ npx hardhat run scripts/deploy.js       # local deploy
 
 Hardhat compiles with the `solc` npm package, so it works on networks that block the normal compiler download.
 
+## Demo
+
+One command starts a local chain, runs a full simulated election with fake data, and serves a page that reads the chain.
+
+```bash
+npm install
+node scripts/fetch-zk-artifacts.js 16
+npm run demo          # honest run
+npm run demo:drop     # county 2 skips one ballot record in precinct 202
+npm run demo:stuff    # county 1 adds 3 ballots in precinct 101
+```
+
+Then open http://127.0.0.1:8080/. Ctrl-C stops the chain and the page.
+
+The simulation (`scripts/simulate.js`) runs all seven phases. It enrolls 65 synthetic voters (`V-0001` and up) in three counties as Semaphore identities. About 85% vote on paper, and the scanner prints each voter a tracking-code receipt. Then offices post, voters look up their codes, trustees decrypt the total, the board builds the audit seed, offices compare the sample with paper, and the board and state certify. Every step, every receipt and every flag goes to `demo/out/run-<attack>.json`. The log never records how anyone voted.
+
+The five-agent swarm isn't built yet. Two placeholder checks in `demo/agents/` stand in for it. One compares ballots posted with poll-book check-ins. The other ignores check-ins: it recomputes each precinct's tracking-code chain and matches voter receipts. A flag counts only when both report the same problem in the same precinct. The board then decides, and an upheld flag orders a full hand count of the paper. The real agents will plug into the same interface in `demo/agents/index.js`.
+
+Results from seed 7:
+
+| Run | Flags | Tally on the board | Paper | Audit outcome |
+|---|---|---|---|---|
+| honest | 0 | 18 / 27 / 9 | 18 / 27 / 9 | risk limit met |
+| drop | 1, missing ballots in 202 | 18 / 26 / 9 | 18 / 27 / 9 | full hand count |
+| stuff | 1, excess ballots in 101 | 18 / 30 / 9 | 18 / 27 / 9 | full hand count |
+
+The receipt check assumes every voter looks up their code. In a real election only some voters do, so it would catch a dropped ballot only when an affected voter checks.
+
 ### Deploy to a public L2 testnet
 
 Get Sepolia test ETH bridged to Arbitrum Sepolia or OP Sepolia on a wallet used only for this. Then, on your own machine:

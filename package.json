@@ -7,7 +7,11 @@
     "test": "hardhat test",
     "compile": "hardhat compile",
     "zk": "node scripts/fetch-zk-artifacts.js 16",
-    "deploy": "hardhat run scripts/deploy.js"
+    "deploy": "hardhat run scripts/deploy.js",
+    "demo": "node scripts/demo.js",
+    "demo:drop": "ATTACK=drop node scripts/demo.js",
+    "demo:stuff": "ATTACK=stuff node scripts/demo.js",
+    "simulate": "hardhat run scripts/simulate.js --network localhost"
   },
   "keywords": [],
   "author": "",

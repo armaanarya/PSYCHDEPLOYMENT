@@ -1,0 +1,1548 @@
+{
+  "attack": "stuff",
+  "seed": 7,
+  "startedAt": "2026-12-01T22:09:50.630Z",
+  "steps": [
+    {
+      "phase": "Setup",
+      "actor": "deployer",
+      "action": "deployed five contracts plus Semaphore verifier",
+      "detail": "0x5FbDB2315678afecb367f032d93F642f64180aa3, 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512, 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0, 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9, 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9, 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707"
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "created election",
+      "detail": "3 candidates, 2-of-3 trustees, board quorum 2",
+      "tx": {
+        "hash": "0x3e40475aba99bd10b53e9930017ebf0b57cbf87c74e9cc43b9bd98ec50f5f726",
+        "block": 8,
+        "gasUsed": 488894
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "accredited County 1",
+      "detail": "office 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "tx": {
+        "hash": "0x1fa34419b90c874e89bbb3cbb396b44aafbc23de61cc0b35fc1075ffb3eb2d3a",
+        "block": 9,
+        "gasUsed": 98540
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "added precincts 101, 102 to County 1",
+      "detail": null,
+      "tx": {
+        "hash": "0x51ab19418102042bb05cedfc9b4adffffbf876d23fcce61cb7e226c5710c9d30",
+        "block": 10,
+        "gasUsed": 104020
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "accredited County 2",
+      "detail": "office 0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+      "tx": {
+        "hash": "0xfc47bc6074335d19b4f40f502a231dda780a07c75088b0d7dc0002937072f6e6",
+        "block": 11,
+        "gasUsed": 64340
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "added precincts 201, 202 to County 2",
+      "detail": null,
+      "tx": {
+        "hash": "0x182aa9d871b1d2b062bbc9777c75d0f7a4379ea8ed2b47dfcacdbd28930044cc",
+        "block": 12,
+        "gasUsed": 86920
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "accredited County 3",
+      "detail": "office 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "tx": {
+        "hash": "0xdec1f94f121a29acbb0f28a18ef3614e7e3592e793d0fda3b4351a180c08a3ce",
+        "block": 13,
+        "gasUsed": 64340
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "added precincts 301 to County 3",
+      "detail": null,
+      "tx": {
+        "hash": "0x31625f744ed279b5508dd0b1fd75643c486fff9cf022429b8e3d757b8f784250",
+        "block": 14,
+        "gasUsed": 62018
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "trustee 1",
+      "action": "posted key commitments with proof",
+      "detail": null,
+      "tx": {
+        "hash": "0x50358c8b51bac94d9b88c863b5ef0d98bf825f4e9f7a4afa27fcefe9a024debc",
+        "block": 15,
+        "gasUsed": 169730
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "trustee 2",
+      "action": "posted key commitments with proof",
+      "detail": null,
+      "tx": {
+        "hash": "0xde018dd7ee268c0cef8b6466397b12218ef08ce5057df76387c5e6856c161e67",
+        "block": 16,
+        "gasUsed": 169730
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "trustee 3",
+      "action": "posted key commitments with proof",
+      "detail": null,
+      "tx": {
+        "hash": "0x149793fc58c52624601a6947042fcfb8ca98eddebe66a9e7a64e022e836078b4",
+        "block": 17,
+        "gasUsed": 169730
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "anyone",
+      "action": "finalized the election key",
+      "detail": null,
+      "tx": {
+        "hash": "0xf05e5186fc8c6f39326b199704a9d6a70b2af66fbfe9d7e21321eb94ec855733",
+        "block": 18,
+        "gasUsed": 295434
+      }
+    },
+    {
+      "phase": "Setup",
+      "actor": "state office",
+      "action": "moved to Enrollment",
+      "detail": null,
+      "tx": {
+        "hash": "0x1f7c970e2c2e3be7d10075e6047212e5a4b3bff94b2a1dcea4c67c2e0991a45a",
+        "block": 19,
+        "gasUsed": 40826
+      }
+    },
+    {
+      "phase": "Enrollment",
+      "actor": "County 1 office",
+      "action": "posted voter-list root",
+      "detail": "26 commitments, no names or IDs",
+      "tx": {
+        "hash": "0xcd376a57c271cf47532bee52ec3f3bce7a5f98a7e27f4859aebf62ba8b5550ba",
+        "block": 20,
+        "gasUsed": 148290
+      }
+    },
+    {
+      "phase": "Enrollment",
+      "actor": "County 2 office",
+      "action": "posted voter-list root",
+      "detail": "24 commitments, no names or IDs",
+      "tx": {
+        "hash": "0xcd65645d0ec153ddcea6b7f75576cf4f21863ff91dbca7a88fe1a7dd6c816c43",
+        "block": 21,
+        "gasUsed": 148290
+      }
+    },
+    {
+      "phase": "Enrollment",
+      "actor": "County 3 office",
+      "action": "posted voter-list root",
+      "detail": "15 commitments, no names or IDs",
+      "tx": {
+        "hash": "0xa51dc9107e32b6d011cb135b8f2d3aa44c003ceb6ba3b62ed390570d8f37fddc",
+        "block": 22,
+        "gasUsed": 148290
+      }
+    },
+    {
+      "phase": "Enrollment",
+      "actor": "state office",
+      "action": "moved to Voting (lists frozen)",
+      "detail": null,
+      "tx": {
+        "hash": "0x834d3eef8e2cb45ee4eda9d66a36fbd0584a7a5ab2945eda2636da692e58f5d9",
+        "block": 23,
+        "gasUsed": 53364
+      }
+    },
+    {
+      "phase": "Voting",
+      "actor": "voters",
+      "action": "marked paper ballots",
+      "detail": "54 of 65 enrolled voted; nothing posted on-chain"
+    },
+    {
+      "phase": "Voting",
+      "actor": "state office",
+      "action": "polls closed, moved to Posting",
+      "detail": null,
+      "tx": {
+        "hash": "0x57dbc83a9d46195b2260ed148229ff6ad9a912ae3fcf080ab515411124d05a83",
+        "block": 24,
+        "gasUsed": 36792
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 1 office",
+      "action": "posted 15 encrypted records for precinct 101",
+      "detail": null,
+      "tx": {
+        "hash": "0x5784cb4df2c8154398b0c5bc39386cecc7fd07711b4d952a0d1057cb0a4eceb4",
+        "block": 25,
+        "gasUsed": 1535575
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 1 office",
+      "action": "posted 12 poll-book check-ins for precinct 101",
+      "detail": null,
+      "tx": {
+        "hash": "0xaf6422510b020940251ed9694d7ff42ce7f88af4b1ee9317edbc6b4859796abe",
+        "block": 26,
+        "gasUsed": 47596
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 1 office",
+      "action": "closed precinct 101",
+      "detail": null,
+      "tx": {
+        "hash": "0x812b8164d53f92d2e1e2a5fbae25834cc6e370e13170c36e34bebd0e313e042a",
+        "block": 27,
+        "gasUsed": 72486
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 1 office",
+      "action": "posted 12 encrypted records for precinct 102",
+      "detail": null,
+      "tx": {
+        "hash": "0xf09420b1a132069b75656b19bea1b2717fca818ffe95ca031542afc6993a130d",
+        "block": 28,
+        "gasUsed": 1068097
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 1 office",
+      "action": "posted 12 poll-book check-ins for precinct 102",
+      "detail": null,
+      "tx": {
+        "hash": "0xe3fa56c8d8c0398918f1caa6af5d4ed6d588bb8eb9b425901622509991d6e25d",
+        "block": 29,
+        "gasUsed": 47596
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 1 office",
+      "action": "closed precinct 102",
+      "detail": null,
+      "tx": {
+        "hash": "0xde95dffae0670920c73db06ee1235ffcf0a44a59bd051863289853e11308badb",
+        "block": 30,
+        "gasUsed": 55386
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 2 office",
+      "action": "posted 10 encrypted records for precinct 201",
+      "detail": null,
+      "tx": {
+        "hash": "0x0d08e5eab5677ee19a90fe11e4e68e98058e2d4e5fb72311b9193e9cd3316d24",
+        "block": 31,
+        "gasUsed": 903559
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 2 office",
+      "action": "posted 10 poll-book check-ins for precinct 201",
+      "detail": null,
+      "tx": {
+        "hash": "0x3bd270e1d7a077d0bc161211d511322a89efd8aaef6d53efb74541e4ea1013d7",
+        "block": 32,
+        "gasUsed": 47596
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 2 office",
+      "action": "closed precinct 201",
+      "detail": null,
+      "tx": {
+        "hash": "0x19528dfea2ad1d723845242ff33625d45cc829f08b5e3ad413b8d6c06957fdc6",
+        "block": 33,
+        "gasUsed": 55386
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 2 office",
+      "action": "posted 8 encrypted records for precinct 202",
+      "detail": null,
+      "tx": {
+        "hash": "0xe7495aa219cca4756927dddc5863fc7e8e7152bef6374fa1a79392f68c11bf0f",
+        "block": 34,
+        "gasUsed": 760827
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 2 office",
+      "action": "posted 8 poll-book check-ins for precinct 202",
+      "detail": null,
+      "tx": {
+        "hash": "0x645c434be74d6f2742e16f10a6307d25481533634b81231a8ae2221922ba3df4",
+        "block": 35,
+        "gasUsed": 47596
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 2 office",
+      "action": "closed precinct 202",
+      "detail": null,
+      "tx": {
+        "hash": "0xbf85e499a9dd1ead13c2423969305d40895cd499d1cec3a4d01b11aca2d57348",
+        "block": 36,
+        "gasUsed": 55386
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 3 office",
+      "action": "posted 12 encrypted records for precinct 301",
+      "detail": null,
+      "tx": {
+        "hash": "0x35f4ff944daa822c7fb1d59ceea59071db5ca7cf60e9e73b56f89e655f444b98",
+        "block": 37,
+        "gasUsed": 1068061
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 3 office",
+      "action": "posted 12 poll-book check-ins for precinct 301",
+      "detail": null,
+      "tx": {
+        "hash": "0x1e604d9004558c2fe14386e557dfeb795b31f8f971fc02f79515740d4a8b3ce1",
+        "block": 38,
+        "gasUsed": 47608
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "County 3 office",
+      "action": "closed precinct 301",
+      "detail": null,
+      "tx": {
+        "hash": "0xe937c80ebfdf1839d8c0578ec2fbd3f9bc3521952d7c87a5f045b373edb9696b",
+        "block": 39,
+        "gasUsed": 55398
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "voters",
+      "action": "looked up tracking codes",
+      "detail": "54 of 54 found on the board"
+    },
+    {
+      "phase": "Posting",
+      "actor": "placeholder checks",
+      "action": "FLAG: excess-ballots in precinct 101",
+      "detail": "two checks agree, sent to human board"
+    },
+    {
+      "phase": "Posting",
+      "actor": "board member 1",
+      "action": "committed to an audit-seed secret",
+      "detail": null,
+      "tx": {
+        "hash": "0x55eb7c4d4c980c0923ef9d59b11c3102f8b4d582bfcc1caaf01bc6a0b77b0e59",
+        "block": 40,
+        "gasUsed": 99733
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "board member 2",
+      "action": "committed to an audit-seed secret",
+      "detail": null,
+      "tx": {
+        "hash": "0x55430fb4d22754ce32a15ee2d8a7516fcf556809fb1a06786b190bae96904a2f",
+        "block": 41,
+        "gasUsed": 82621
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "board member 3",
+      "action": "committed to an audit-seed secret",
+      "detail": null,
+      "tx": {
+        "hash": "0x1c0520720fe0bc6ebc69fb7a9da7e5c3fe3a0fbc8ed1126852ab3da681475d95",
+        "block": 42,
+        "gasUsed": 82633
+      }
+    },
+    {
+      "phase": "Posting",
+      "actor": "state office",
+      "action": "moved to Tally",
+      "detail": null,
+      "tx": {
+        "hash": "0x931078199e044d3f557b7ef4be4a3035a87895f3d0aeddc0ac344c6ed2e5ae5b",
+        "block": 43,
+        "gasUsed": 46288
+      }
+    },
+    {
+      "phase": "Tally",
+      "actor": "trustee 1",
+      "action": "posted decryption share of the total with proof",
+      "detail": null,
+      "tx": {
+        "hash": "0x3e783f59b588f49549a12fd9a311e3a40d8099d22b2ef6cfc28ed9999102789f",
+        "block": 44,
+        "gasUsed": 383124
+      }
+    },
+    {
+      "phase": "Tally",
+      "actor": "trustee 2",
+      "action": "posted decryption share of the total with proof",
+      "detail": null,
+      "tx": {
+        "hash": "0x51ad93a73ed12913c3d014f99ec74742bc32dbf05e4af69ee7fcc35985aa6043",
+        "block": 45,
+        "gasUsed": 348936
+      }
+    },
+    {
+      "phase": "Tally",
+      "actor": "anyone",
+      "action": "submitted counts; contract verified them",
+      "detail": "Candidate A 18, Candidate B 30, Candidate C 9",
+      "tx": {
+        "hash": "0x6dd6901f4e18a2ba4660c6a64bd083454e72c4e153c9eb852212de5c883d2dec",
+        "block": 46,
+        "gasUsed": 326388
+      }
+    },
+    {
+      "phase": "Tally",
+      "actor": "state office",
+      "action": "set audit plan",
+      "detail": "sample 30 of 57, risk limit 5%, diluted margin 21.1%",
+      "tx": {
+        "hash": "0x02a9e6390be30b14028cc99cd61f9a8d8908c5eabe03c4e10c2dd778b37f0da3",
+        "block": 47,
+        "gasUsed": 59869
+      }
+    },
+    {
+      "phase": "Tally",
+      "actor": "state office",
+      "action": "moved to Audit",
+      "detail": null,
+      "tx": {
+        "hash": "0xef9f1bffa8f93994142c627290efcc878241e67bf84f57033cef1180c36f3c1e",
+        "block": 48,
+        "gasUsed": 44152
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "board member 1",
+      "action": "revealed seed secret",
+      "detail": null,
+      "tx": {
+        "hash": "0x657aadbb1d250e83d4183be9cb0c6349eb3a7952a9aea6fc1842f12b58d96555",
+        "block": 49,
+        "gasUsed": 123568
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "board member 2",
+      "action": "revealed seed secret",
+      "detail": null,
+      "tx": {
+        "hash": "0x3c754ec975bc20a27eedfe84c76cc5a7cf166c9b618a824255bb73b6de22dff0",
+        "block": 50,
+        "gasUsed": 69263
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "board member 3",
+      "action": "revealed seed secret",
+      "detail": null,
+      "tx": {
+        "hash": "0x689b3343101f413f7e4f25f8096a7ac6356840efc2c37864370b2fa7cc410979",
+        "block": 51,
+        "gasUsed": 69263
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "anyone",
+      "action": "finalized public audit seed",
+      "detail": null,
+      "tx": {
+        "hash": "0x7ce7a82f4bda513aebf0455704fdbb99426430193b78c234750429aa6556f943",
+        "block": 52,
+        "gasUsed": 85805
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #1 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x4b6f1a9f4244e385dd271b0400d4f4e5905c577297a855354d74f122655e1aac",
+        "block": 53,
+        "gasUsed": 171449
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #2 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xff5f9e7bc0080a0a732088cb4dfc329cc3fddd9ee56eaf484c82bfaa1030b99d",
+        "block": 54,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #3 with paper",
+      "detail": "no paper ballot behind this record",
+      "tx": {
+        "hash": "0x0eb10c4df98ab1592993e23866b9f134c4e0cf56584bbd25cc5aece3083fc93b",
+        "block": 55,
+        "gasUsed": 154373
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #4 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x5b06cbb159ac20294b19b40530203e3325b01a64a17a3aaf02b7ba0d4245ffa8",
+        "block": 56,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #5 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xc7c1e8a783bbab4142610decb23488263952fbdb5d6f0534d11f6aa160d7725f",
+        "block": 57,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #6 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xe86daa07a3bb0dd11bfac1f612eb8040bdbe08994d7ea7c8c2a889dfc24e0f7f",
+        "block": 58,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #7 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xf2160ecddef5cea79e51824bbd4a6af62466bae82663764b5ada25d0c53c029b",
+        "block": 59,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #8 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x2906eb843338d60f6f8e2436ad3443cb93e1acf5ddd1263a5c2335f48bde52ca",
+        "block": 60,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #9 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xc43ac57e60b627bf602056e0305d335bc2590eafa54196bac80191a779289c78",
+        "block": 61,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #10 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x3e8480a1bec14385539c55f1dd12470f5ce4b1df99773f21e0adc5c7320f4e93",
+        "block": 62,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #11 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xc82f40c906541e004961cf488836ab803344ec12e6ec9b7a9c0810544d6b8b6b",
+        "block": 63,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #12 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xdef4df11b8c5d867f92b34504fd8e47e9cf57b139848c51a9f8b2fbcf9431a0f",
+        "block": 64,
+        "gasUsed": 137249
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #13 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x541a5f4e181e32ca406f24214620adfe84de201f9ff8073dc2aeecc3932c96b4",
+        "block": 65,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #14 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xba7d755f685dcc7d66ed7728c8bdf4aa69da5503057708f3d01ac8b1c4fb58a3",
+        "block": 66,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #15 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x3600c702aeaf8472c986fc01498d8095d1de6209456b2fb04c7e19be41b3ac7f",
+        "block": 67,
+        "gasUsed": 137249
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #16 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x696e88958b589ca545eeaa7ccfeab0f7a0ff141757d313f0d3d554682252627e",
+        "block": 68,
+        "gasUsed": 137237
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #17 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xe1939fa7502ef8d55b9ce8440e42c0f297d4a645b470e9f6e54b995fc5f0eef3",
+        "block": 69,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #18 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xd00612d3be6e673083d6803dcb9965df0b1e68f5c67480de658f6f84a35fb3f8",
+        "block": 70,
+        "gasUsed": 137249
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #19 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x08c878cf6448b098cbc615b51eb193e4408dd9e12babb50a86e7708ed5cd4322",
+        "block": 71,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #20 with paper",
+      "detail": "no paper ballot behind this record",
+      "tx": {
+        "hash": "0x3b51a1e147f6588e0e4a6ff92e96883e3f8ff24641bcb6e9accddcd76fca0bd6",
+        "block": 72,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #21 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x5801228e1097b0688dca22e4d4903e0bd73ae966588815aa186ed47294ec8978",
+        "block": 73,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #22 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xdbdbae1b1ab0e09de458d3a2ecb22a6db422181eef34e63e66b887091b80e8fc",
+        "block": 74,
+        "gasUsed": 137249
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 2 office",
+      "action": "compared sampled ballot #23 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xbeaa68722cd657e6850da7af1748c2a6ab8c687fbb7b4b7bf0fc25fb19c041b6",
+        "block": 75,
+        "gasUsed": 137249
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #24 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x6edd76da3d02f9f1394e7a308e7fb2ca8665097b0d2e501273d8a779d79012b8",
+        "block": 76,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #25 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xd3f5787c756b02d790c720f02c160f595049eb0f34ab35f2ff5af9d8143486e9",
+        "block": 77,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #26 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x833d5c357a60898c2de33c8ee4b83757359fa321d9cab4c0d7a6f4e8d83ca25b",
+        "block": 78,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #27 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x42571f51eca78eaf3d6e2acfca67e2ee405b6a3135b89e636e1c1f68bcdad845",
+        "block": 79,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #28 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0xfbfcf379e0922de5d8535ca476ab0661fb7c4d211846c35a304406da4e9b9dce",
+        "block": 80,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 1 office",
+      "action": "compared sampled ballot #29 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x14aa8e070bb939c353205e2488bd8338e18cd0c093395446be5391104d480ca6",
+        "block": 81,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "County 3 office",
+      "action": "compared sampled ballot #30 with paper",
+      "detail": "matches",
+      "tx": {
+        "hash": "0x740ff006864b6e13b31f24834d7a59955aa767a701e05eca930a56254e977969",
+        "block": 82,
+        "gasUsed": 137261
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "state office",
+      "action": "closed audit: full hand count",
+      "detail": "paper count Candidate A 18, Candidate B 27, Candidate C 9",
+      "tx": {
+        "hash": "0x2366aba4ddf9170c69b0edbfb07b724236b7e4d6b13831fefd6d0ef74bad9d3b",
+        "block": 83,
+        "gasUsed": 78609
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "board member 1",
+      "action": "approved certification report",
+      "detail": null,
+      "tx": {
+        "hash": "0x19991cb848dc843dc530299f6301d2dbc4904dd99ff2d65a47b943865d94aab9",
+        "block": 84,
+        "gasUsed": 53292
+      }
+    },
+    {
+      "phase": "Audit",
+      "actor": "board member 2",
+      "action": "approved certification report",
+      "detail": null,
+      "tx": {
+        "hash": "0x1fbb71722ba921e7f025e245cf5360d5e74fa209a91e5196d086d2d4d972736c",
+        "block": 85,
+        "gasUsed": 53292
+      }
+    },
+    {
+      "phase": "Certified",
+      "actor": "state office",
+      "action": "certified the election",
+      "detail": "on the hand count of the paper",
+      "tx": {
+        "hash": "0x2a87b381a13e91c6bf3c09c8fdef9d60b749e5c9bcd256cb90912a2e1283e44e",
+        "block": 86,
+        "gasUsed": 82402
+      }
+    }
+  ],
+  "planted": {
+    "attack": "stuff",
+    "precinct": 101,
+    "detail": "office added 3 ballots for Candidate B"
+  },
+  "finishedAt": "2026-12-01T22:09:54.671Z",
+  "chainId": 31337,
+  "contracts": {
+    "ElectionRegistry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "SemaphoreVerifier": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "VoterListRoot": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "BallotBoard": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "TallyVerifier": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "AuditSeed": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707"
+  },
+  "election": {
+    "id": 1,
+    "candidates": [
+      "Candidate A",
+      "Candidate B",
+      "Candidate C"
+    ],
+    "counties": [
+      {
+        "id": 1,
+        "name": "County 1",
+        "precincts": [
+          101,
+          102
+        ],
+        "enrolled": 26
+      },
+      {
+        "id": 2,
+        "name": "County 2",
+        "precincts": [
+          201,
+          202
+        ],
+        "enrolled": 24
+      },
+      {
+        "id": 3,
+        "name": "County 3",
+        "precincts": [
+          301
+        ],
+        "enrolled": 15
+      }
+    ],
+    "enrolled": 65,
+    "voted": 54
+  },
+  "receipts": [
+    {
+      "voter": "V-0001",
+      "precinct": 101,
+      "code": "0x21b2e41ebf9f340319dbcb085158685766df81481e4e307c562f20579ad350b2"
+    },
+    {
+      "voter": "V-0003",
+      "precinct": 101,
+      "code": "0xb265d97ebe0fa46c74a697bee6fe2ef4f0266c66a830af029883e8929b9b1847"
+    },
+    {
+      "voter": "V-0004",
+      "precinct": 101,
+      "code": "0x4ef60a3627cf471bb67681c4e2a94f0621b1b67790bb51838f93fc32891f54d7"
+    },
+    {
+      "voter": "V-0005",
+      "precinct": 101,
+      "code": "0x59a1b976cfca0b218f3029c3205ba005cf8d49458f321ba853870c92d3c29f14"
+    },
+    {
+      "voter": "V-0006",
+      "precinct": 101,
+      "code": "0xe2d34987dfa3d80e5bc1234656a26e4cd796ddd539fd895f3fd16cbfbe3d6b53"
+    },
+    {
+      "voter": "V-0007",
+      "precinct": 101,
+      "code": "0x73948181245f6baa7091008d63cf50eeb8693459956210291db66d0dae48835e"
+    },
+    {
+      "voter": "V-0008",
+      "precinct": 101,
+      "code": "0x51e26e0e25cbab0ffaabe774478e9e7c0b20e80e4083af85248f818f76d4e5f9"
+    },
+    {
+      "voter": "V-0009",
+      "precinct": 101,
+      "code": "0x60c326b83bdbde9cd6c21d28b378568bbf9854adbd3804cf1c29e29d9fe417c0"
+    },
+    {
+      "voter": "V-0010",
+      "precinct": 101,
+      "code": "0xe11fad407bdc76538034aa5d3733d6eee30bc8b249cfa3952861c3856a45bd46"
+    },
+    {
+      "voter": "V-0012",
+      "precinct": 101,
+      "code": "0xb4697e5f2fff518b623859e9ac2f1f4b36fc8dce2f23344a893e51d5c6d3d85c"
+    },
+    {
+      "voter": "V-0013",
+      "precinct": 101,
+      "code": "0x3d5b1748a12b8b02fbdfd983f5634de94e312179caff3ba72916570f986328a7"
+    },
+    {
+      "voter": "V-0014",
+      "precinct": 101,
+      "code": "0xde5a9f0ea725ba6b4e66d54de380b2d632db67f4a3dd62dfa3fbf6f7e104817b"
+    },
+    {
+      "voter": "V-0015",
+      "precinct": 102,
+      "code": "0xbcc19afb602dd777c7821ba2fdfedde27cbd0723bbff5cc7c68b6aba19cfc0a8"
+    },
+    {
+      "voter": "V-0016",
+      "precinct": 102,
+      "code": "0xc2af06cd26ae81dd8cb7fbc64789a85cbe8bcc883953f564d6d81cf9ad54f809"
+    },
+    {
+      "voter": "V-0017",
+      "precinct": 102,
+      "code": "0x17ba6b91211a7c42318e912867df23602cd62be8869d2f255c0c3669c99fe621"
+    },
+    {
+      "voter": "V-0018",
+      "precinct": 102,
+      "code": "0x3f6c8f3ac5dcd555e88e5d061764ae6ec499ec44a996d9b2404c59394c2d40f9"
+    },
+    {
+      "voter": "V-0019",
+      "precinct": 102,
+      "code": "0x7cdf25b63b0ed4fc0942f82cb9b8c222c1c54cb1da227ae1a6a2a89c865cc39e"
+    },
+    {
+      "voter": "V-0020",
+      "precinct": 102,
+      "code": "0x8f0cd28080592c420e47b85dcd3ebfae6c2933ea6e0961f95758c8c3a27ca9de"
+    },
+    {
+      "voter": "V-0021",
+      "precinct": 102,
+      "code": "0x14d767f82321f87749083d95a05f4de2b7714baf4927ec86acd9ce6b9ed4a520"
+    },
+    {
+      "voter": "V-0022",
+      "precinct": 102,
+      "code": "0x802a4f1aa7cd5e2ef00ca64ec25272b843cb9716fb0ebc4ee9da73581fecfef8"
+    },
+    {
+      "voter": "V-0023",
+      "precinct": 102,
+      "code": "0x716b31ce8774e00daaca74518c7042384465023134d3719ce27777fe70afd403"
+    },
+    {
+      "voter": "V-0024",
+      "precinct": 102,
+      "code": "0xfeaf0c9330711d43eeed11ca43689c63ed6686406c3a9ebf75c2fb6ab2172c82"
+    },
+    {
+      "voter": "V-0025",
+      "precinct": 102,
+      "code": "0xefb00b7f89442379b586b85e537a2377c9d2149b44f4a7023e518792631135fb"
+    },
+    {
+      "voter": "V-0026",
+      "precinct": 102,
+      "code": "0x752a7be5ef7d20d19c3925d579f64288ed0e9173e1aa2f7f9fdaf0eb8344c7af"
+    },
+    {
+      "voter": "V-0027",
+      "precinct": 201,
+      "code": "0x50745f06b071301188eec903aaadc7e46a4145e73c666b3e547fe65850249123"
+    },
+    {
+      "voter": "V-0028",
+      "precinct": 201,
+      "code": "0x6fcf48898cca1c8d67abd0219aff0870539713a3f13f4c4d4f26ceeacfe0e88c"
+    },
+    {
+      "voter": "V-0030",
+      "precinct": 201,
+      "code": "0xc58d041f8661fff5ca3515a4f3ff9ef812e89ee1980132b0495cd18b8cd8fb40"
+    },
+    {
+      "voter": "V-0031",
+      "precinct": 201,
+      "code": "0x715a80316201e0a16cd1f3f795f070d5498ea17bc1c991e797308b4feed59af9"
+    },
+    {
+      "voter": "V-0032",
+      "precinct": 201,
+      "code": "0x1049eca36d834ab7a0ac4fa06e2e92b0269b911eea3608b711f7be442a65a8d2"
+    },
+    {
+      "voter": "V-0034",
+      "precinct": 201,
+      "code": "0xb1165afee5ec34c8506ffb1492256eb1594fc6662543af0e2a0b47f9c450d47f"
+    },
+    {
+      "voter": "V-0035",
+      "precinct": 201,
+      "code": "0x9be5070373c0fa79b20a57c10c5e255f4597582dc057bce45dfcd890a7785b24"
+    },
+    {
+      "voter": "V-0036",
+      "precinct": 201,
+      "code": "0x141d960bc18b7d83d9f9de62a65e806a4475ff961aeab4b6e837c2fd764921d6"
+    },
+    {
+      "voter": "V-0037",
+      "precinct": 201,
+      "code": "0xf31cf7a17b2cb02f225596b52eddd90ff6940ecab189f25ce69efbed584e71b1"
+    },
+    {
+      "voter": "V-0039",
+      "precinct": 201,
+      "code": "0x9d5b378e0638fb772d54c072207f55ebcd7c57cb9739712e03532b4eee95a548"
+    },
+    {
+      "voter": "V-0042",
+      "precinct": 202,
+      "code": "0x7b77d0119bb1ff22c4f9d1959395e4828dadc5f7a5c1106529a3113526b0ba01"
+    },
+    {
+      "voter": "V-0043",
+      "precinct": 202,
+      "code": "0xccd8fc47107ff5dd7c04a030e43572b08a4cccf0851257ed7f3c1c74a6c69d12"
+    },
+    {
+      "voter": "V-0044",
+      "precinct": 202,
+      "code": "0xcec60b613cdaa5a4d6a37135c2d0353e933639fd014651de93830aecb79653c3"
+    },
+    {
+      "voter": "V-0045",
+      "precinct": 202,
+      "code": "0x58252eb602a55eb5ad34325849db81967729b07809466f46530db7444c9b337f"
+    },
+    {
+      "voter": "V-0047",
+      "precinct": 202,
+      "code": "0x77a4ee1e49f234c834c485ef47b2f4d5757a2afce08c2f0fbb9b8ec5be52478c"
+    },
+    {
+      "voter": "V-0048",
+      "precinct": 202,
+      "code": "0x18781865324e6b01b16424342939f0738cbe0aa714f3eb824411eb663c1ad614"
+    },
+    {
+      "voter": "V-0049",
+      "precinct": 202,
+      "code": "0xbc5b74780386bf16c728d0d9ed34ab6a5ff106e284f4320ffcc6336576166434"
+    },
+    {
+      "voter": "V-0050",
+      "precinct": 202,
+      "code": "0x123fe723e275d36e85cdb151bf964dedb14c35eb75450d6ab59430a54fa08ede"
+    },
+    {
+      "voter": "V-0051",
+      "precinct": 301,
+      "code": "0xb36481ef666d18d0ab98fbb40b095e28e850635e34480343a64f63d1b494b699"
+    },
+    {
+      "voter": "V-0053",
+      "precinct": 301,
+      "code": "0xdd0bc1cb571be96c06c07505ad9e2cb013315b6e711b4376162355e926b9f924"
+    },
+    {
+      "voter": "V-0054",
+      "precinct": 301,
+      "code": "0x841dcd0efc841bfc5ac5f93a447275569caf26ac2a997c3078462411ac6ab84a"
+    },
+    {
+      "voter": "V-0055",
+      "precinct": 301,
+      "code": "0x9dbda20414345fd0f37aeba6d6e05c18f276b2614c175876836eb0eb909b0c3f"
+    },
+    {
+      "voter": "V-0057",
+      "precinct": 301,
+      "code": "0xb293eb08ebf8311d3ba50c88141ebe029888bd82c92b265a58f9d72006f40822"
+    },
+    {
+      "voter": "V-0058",
+      "precinct": 301,
+      "code": "0xb98bfd4e3a923a695fcc4c64217b865323f7ea2504714171884df25a078b5a1e"
+    },
+    {
+      "voter": "V-0059",
+      "precinct": 301,
+      "code": "0xc0b42124f28a3c0102a05e3598e622b27c6f69b98b94c9d387253a12d50efb71"
+    },
+    {
+      "voter": "V-0060",
+      "precinct": 301,
+      "code": "0xfd3c47d0fde935e6d4fc16f21b060abca2071d7cb45e2e07b0b15749dd66390e"
+    },
+    {
+      "voter": "V-0061",
+      "precinct": 301,
+      "code": "0x82b7cddb7e44ff560c8768929476b1f6aa2d63e08eee53ebc347ac281e820779"
+    },
+    {
+      "voter": "V-0062",
+      "precinct": 301,
+      "code": "0x43e4a705f8f56c3c72f382c82a7add0e86ef9b8369adff299b3bc2fa93edd82e"
+    },
+    {
+      "voter": "V-0063",
+      "precinct": 301,
+      "code": "0x4c3149b2eb2351b6c674b4629a36a0deb011ccdb957b0f09cb8cabdf750d0395"
+    },
+    {
+      "voter": "V-0065",
+      "precinct": 301,
+      "code": "0x09d283ecc2fd364d23b03e119c61fc844e18d2ea184314eda4c460374d51992a"
+    }
+  ],
+  "missingReceipts": [],
+  "tally": {
+    "counts": [
+      18,
+      30,
+      9
+    ],
+    "verifiedOnChain": true,
+    "ballotsOnBoard": 57
+  },
+  "paperCounts": [
+    18,
+    27,
+    9
+  ],
+  "detection": {
+    "results": [
+      {
+        "id": "count-rules",
+        "name": "Posted vs check-ins",
+        "builtAs": "rule-based count comparison",
+        "findings": [
+          {
+            "precinct": 101,
+            "kind": "excess-ballots",
+            "detail": "15 ballots posted but only 12 voters checked in"
+          }
+        ]
+      },
+      {
+        "id": "receipt-chain",
+        "name": "Receipt and chain recomputation",
+        "builtAs": "independent hash-chain recomputation",
+        "findings": [
+          {
+            "precinct": 101,
+            "kind": "excess-ballots",
+            "detail": "3 posted record(s) match no voter receipt"
+          }
+        ]
+      }
+    ],
+    "flags": [
+      {
+        "precinct": 101,
+        "kind": "excess-ballots",
+        "agreeing": [
+          {
+            "check": "count-rules",
+            "builtAs": "rule-based count comparison",
+            "detail": "15 ballots posted but only 12 voters checked in"
+          },
+          {
+            "check": "receipt-chain",
+            "builtAs": "independent hash-chain recomputation",
+            "detail": "3 posted record(s) match no voter receipt"
+          }
+        ],
+        "status": "sent to human board"
+      }
+    ],
+    "singles": []
+  },
+  "boardDecisions": [
+    {
+      "precinct": 101,
+      "kind": "excess-ballots",
+      "decision": "upheld: order a full hand count of the paper",
+      "decidedBy": "simulated bipartisan board"
+    }
+  ],
+  "audit": {
+    "seed": "0xe05e569876a0576740039b825809f372dbb23f162cfec50f6bcc930a31c73d34",
+    "sampleSize": 30,
+    "riskLimit": 0.05,
+    "comparisons": [
+      {
+        "sample": 0,
+        "index": 1,
+        "precinct": 101,
+        "code": "0xb265d97ebe0fa46c74a697bee6fe2ef4f0266c66a830af029883e8929b9b1847",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 1,
+        "index": 51,
+        "precinct": 301,
+        "code": "0xc0b42124f28a3c0102a05e3598e622b27c6f69b98b94c9d387253a12d50efb71",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 2,
+        "index": 13,
+        "precinct": 101,
+        "code": "0x3dfc3c2a9e17f5b64fd8a27bff7777e9e0be2db71f5f080cd51ece720c7a5712",
+        "paperFound": false,
+        "discrepancy": 2
+      },
+      {
+        "sample": 3,
+        "index": 11,
+        "precinct": 101,
+        "code": "0xde5a9f0ea725ba6b4e66d54de380b2d632db67f4a3dd62dfa3fbf6f7e104817b",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 4,
+        "index": 4,
+        "precinct": 101,
+        "code": "0xe2d34987dfa3d80e5bc1234656a26e4cd796ddd539fd895f3fd16cbfbe3d6b53",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 5,
+        "index": 55,
+        "precinct": 301,
+        "code": "0x4c3149b2eb2351b6c674b4629a36a0deb011ccdb957b0f09cb8cabdf750d0395",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 6,
+        "index": 24,
+        "precinct": 102,
+        "code": "0xfeaf0c9330711d43eeed11ca43689c63ed6686406c3a9ebf75c2fb6ab2172c82",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 7,
+        "index": 47,
+        "precinct": 301,
+        "code": "0x841dcd0efc841bfc5ac5f93a447275569caf26ac2a997c3078462411ac6ab84a",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 8,
+        "index": 43,
+        "precinct": 202,
+        "code": "0xbc5b74780386bf16c728d0d9ed34ab6a5ff106e284f4320ffcc6336576166434",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 9,
+        "index": 45,
+        "precinct": 301,
+        "code": "0xb36481ef666d18d0ab98fbb40b095e28e850635e34480343a64f63d1b494b699",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 10,
+        "index": 33,
+        "precinct": 201,
+        "code": "0x9be5070373c0fa79b20a57c10c5e255f4597582dc057bce45dfcd890a7785b24",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 11,
+        "index": 37,
+        "precinct": 202,
+        "code": "0x7b77d0119bb1ff22c4f9d1959395e4828dadc5f7a5c1106529a3113526b0ba01",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 12,
+        "index": 21,
+        "precinct": 102,
+        "code": "0x14d767f82321f87749083d95a05f4de2b7714baf4927ec86acd9ce6b9ed4a520",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 13,
+        "index": 31,
+        "precinct": 201,
+        "code": "0x1049eca36d834ab7a0ac4fa06e2e92b0269b911eea3608b711f7be442a65a8d2",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 14,
+        "index": 28,
+        "precinct": 201,
+        "code": "0x6fcf48898cca1c8d67abd0219aff0870539713a3f13f4c4d4f26ceeacfe0e88c",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 15,
+        "index": 5,
+        "precinct": 101,
+        "code": "0x73948181245f6baa7091008d63cf50eeb8693459956210291db66d0dae48835e",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 16,
+        "index": 9,
+        "precinct": 101,
+        "code": "0xb4697e5f2fff518b623859e9ac2f1f4b36fc8dce2f23344a893e51d5c6d3d85c",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 17,
+        "index": 28,
+        "precinct": 201,
+        "code": "0x6fcf48898cca1c8d67abd0219aff0870539713a3f13f4c4d4f26ceeacfe0e88c",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 18,
+        "index": 55,
+        "precinct": 301,
+        "code": "0x4c3149b2eb2351b6c674b4629a36a0deb011ccdb957b0f09cb8cabdf750d0395",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 19,
+        "index": 14,
+        "precinct": 101,
+        "code": "0x33a48e1823b0c70d600461931fcb48903106a35017d15db2408a882e0a57ebd1",
+        "paperFound": false,
+        "discrepancy": 2
+      },
+      {
+        "sample": 20,
+        "index": 29,
+        "precinct": 201,
+        "code": "0xc58d041f8661fff5ca3515a4f3ff9ef812e89ee1980132b0495cd18b8cd8fb40",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 21,
+        "index": 26,
+        "precinct": 102,
+        "code": "0x752a7be5ef7d20d19c3925d579f64288ed0e9173e1aa2f7f9fdaf0eb8344c7af",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 22,
+        "index": 28,
+        "precinct": 201,
+        "code": "0x6fcf48898cca1c8d67abd0219aff0870539713a3f13f4c4d4f26ceeacfe0e88c",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 23,
+        "index": 25,
+        "precinct": 102,
+        "code": "0xefb00b7f89442379b586b85e537a2377c9d2149b44f4a7023e518792631135fb",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 24,
+        "index": 45,
+        "precinct": 301,
+        "code": "0xb36481ef666d18d0ab98fbb40b095e28e850635e34480343a64f63d1b494b699",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 25,
+        "index": 16,
+        "precinct": 102,
+        "code": "0xc2af06cd26ae81dd8cb7fbc64789a85cbe8bcc883953f564d6d81cf9ad54f809",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 26,
+        "index": 11,
+        "precinct": 101,
+        "code": "0xde5a9f0ea725ba6b4e66d54de380b2d632db67f4a3dd62dfa3fbf6f7e104817b",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 27,
+        "index": 9,
+        "precinct": 101,
+        "code": "0xb4697e5f2fff518b623859e9ac2f1f4b36fc8dce2f23344a893e51d5c6d3d85c",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 28,
+        "index": 16,
+        "precinct": 102,
+        "code": "0xc2af06cd26ae81dd8cb7fbc64789a85cbe8bcc883953f564d6d81cf9ad54f809",
+        "paperFound": true,
+        "discrepancy": 0
+      },
+      {
+        "sample": 29,
+        "index": 49,
+        "precinct": 301,
+        "code": "0xb293eb08ebf8311d3ba50c88141ebe029888bd82c92b265a58f9d72006f40822",
+        "paperFound": true,
+        "discrepancy": 0
+      }
+    ],
+    "outcome": "FullHandCount"
+  },
+  "certification": {
+    "reportHash": "0xcb7bb0c55b14c7486d30a63c0466d934030c7854f8fc2bb600511a7e497ba4c7",
+    "phase": "Certified"
+  }
+}
