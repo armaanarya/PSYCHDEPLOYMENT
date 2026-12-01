@@ -71,7 +71,25 @@ Results from seed 7:
 |---|---|---|---|---|
 | honest | 0 | 18 / 27 / 9 | 18 / 27 / 9 | risk limit met |
 | drop | 1, missing ballots in 202 | 18 / 26 / 9 | 18 / 27 / 9 | full hand count |
-| stuff | 1, excess ballots in 101 | 18 / 30 / 9 | 18 / 27 / 9 | full hand count |
+| stuff | 1, excess ballots in 101 | 18 / 30 / 9 | 18 / 27 / 9 | full hand count (2 sampled records had no paper) |
+
+### The page
+
+The page has seven tabs. Each one says where its data comes from: the public chain, or the simulation log (paper ballots, receipts, the planted attack and the checks' report, which only a simulation knows).
+
+- **Overview:** the result, ballot count, flags and audit outcome up top, then the seven phases with the on-chain evidence for each. A "Re-check it yourself" button makes the browser redo the math from public data. It rebuilds every tracking-code chain, re-adds the encrypted ballots, recombines the trustees' shares to recover the counts, and recomputes the audit sample. That code (`demo/lib/bn254.js`) is separate from both the contracts and `lib/crypto.js`.
+- **Check my ballot:** look up a tracking code, or click any receipt from the run.
+- **Precincts:** check-ins vs ballots posted per precinct, and each county's voter-list root.
+- **Tally:** the checked ledger total next to the paper count, and which trustees' shares were used.
+- **Flags:** what each check found, and how two agreeing checks become a flag for the board.
+- **Audit:** the seed ceremony, paper mismatches first, and the board's certification sign-off.
+- **Public record:** contract addresses and every event for the election in plain English.
+
+In an attack run, the re-check shows the math passing and the receipts failing. That's the point the demo makes. The cryptography proves the count matches what was posted. Only receipts, check-ins and paper catch what was never posted, or posted without a voter behind it.
+
+### Testnet-ready, not wired yet
+
+`demo/config.js` lists the local chain, Arbitrum Sepolia and OP Sepolia. Pick one with the dropdown or `?network=arbitrumSepolia`. Until a network has a deployment file, the page shows "not deployed yet" with the command to run. The page only reads, never asks for a wallet, and reads events in block ranges that public RPCs accept, starting from the `deployBlock` the deploy script records.
 
 The receipt check assumes every voter looks up their code. In a real election only some voters do, so it would catch a dropped ballot only when an affected voter checks.
 

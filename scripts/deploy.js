@@ -17,6 +17,8 @@ async function main() {
     return c;
   };
 
+  // Pages read events from this block on, so they never scan the whole chain.
+  const deployBlock = await ethers.provider.getBlockNumber();
   const registry = await deploy("ElectionRegistry", [deployer.address]);
   const verifier = await deploy("SemaphoreVerifier");
   const roots = await deploy("VoterListRoot", [await registry.getAddress()]);
@@ -31,6 +33,7 @@ async function main() {
     chainId: Number((await ethers.provider.getNetwork()).chainId),
     deployer: deployer.address,
     deployedAt: new Date().toISOString(),
+    deployBlock,
     contracts: {
       ElectionRegistry: await registry.getAddress(),
       SemaphoreVerifier: await verifier.getAddress(),

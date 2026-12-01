@@ -76,6 +76,7 @@ async function main() {
   const offices = [s[7], s[8], s[9]];
 
   // ---- deploy ----
+  const deployBlock = await ethers.provider.getBlockNumber();
   const registry = await ethers.deployContract("ElectionRegistry", [state.address]);
   const verifier = await ethers.deployContract("SemaphoreVerifier");
   const roots = await ethers.deployContract("VoterListRoot", [registry]);
@@ -96,6 +97,7 @@ async function main() {
     chainId: Number((await ethers.provider.getNetwork()).chainId),
     deployer: state.address,
     deployedAt: new Date().toISOString(),
+    deployBlock,
     contracts: addresses,
   };
   fs.mkdirSync(path.join(__dirname, "..", "deployments"), { recursive: true });
@@ -259,16 +261,24 @@ async function main() {
   await step("Audit", "anyone", "finalized public audit seed", null, seedC.finalizeSeed(id));
   const seedValue = await seedC.seed(id);
 
-  // Paper lookup: tracking code -> paper ballot (a real audit uses the ballot's imprinted ID).
-  const paperByCode = new Map();
-  for (const list of Object.values(paper)) for (const r of list) paperByCode.set(r.code, r);
+  // Paper lookup. A real audit finds the paper by the ID the scanner imprints
+  // on each ballot. Here the encrypted record itself plays that role: the
+  // posted ciphertexts are exactly what the scanner produced for that sheet.
+  const recordKey = (sel) => ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(
+    ["tuple(tuple(uint256 x,uint256 y) a,tuple(uint256 x,uint256 y) b)[]"], [sel]));
+  const paperByRecord = new Map();
+  for (const list of Object.values(paper)) for (const r of list) paperByRecord.set(recordKey(r.selections), r);
+  const posted = new Map();
+  for (const ev of await board.queryFilter(board.filters.BallotPosted(id), deployBlock)) {
+    posted.set(Number(ev.args.globalIndex), ev.args.selections.map((c) => ({ a: { x: c.a.x, y: c.a.y }, b: { x: c.b.x, y: c.b.y } })));
+  }
   const comparisons = [];
   for (let k = 0; k < sampleSize; k++) {
     const idx = Number(await seedC.sampledIndex(id, k));
     const code = await board.codeAt(id, idx);
     const p = Number(await board.precinctOfIndex(id, idx));
     const county = Number(await registry.countyOfPrecinct(id, p));
-    const paperBallot = paperByCode.get(code);
+    const paperBallot = paperByRecord.get(recordKey(posted.get(idx)));
     // No paper behind a record: count it as the worst case, a two-vote overstatement.
     const discrepancy = paperBallot ? 0 : 2;
     comparisons.push({ sample: k, index: idx, precinct: p, code, paperFound: !!paperBallot, discrepancy });
