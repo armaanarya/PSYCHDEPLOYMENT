@@ -18,7 +18,7 @@ async function main() {
   console.log(`balance  ${eth.toFixed(5)} ETH`);
   // Deploying all six contracts takes roughly 10M gas (see the gas report). Testnet gas
   // is cheap, but leave plenty of room.
-  console.log(eth >= 0.005 ? "ready to deploy" : "not enough test ETH yet: get some from a faucet for this address");
+  console.log(eth >= 0.002 ? "ready to deploy" : "not enough test ETH yet: about 0.002 ETH is enough. Get some from a faucet for this address");
 }
 
 main().catch((e) => {

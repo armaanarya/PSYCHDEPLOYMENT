@@ -9,6 +9,16 @@ const { ethers, network } = require("hardhat");
 async function main() {
   const [deployer] = await ethers.getSigners();
   console.log(`network ${network.name}, deployer ${deployer.address}`);
+  if (network.name !== "hardhat" && network.name !== "localhost") {
+    const balance = await ethers.provider.getBalance(deployer.address);
+    console.log(`balance ${ethers.formatEther(balance)} ETH`);
+    if (balance < ethers.parseEther("0.002")) {
+      console.log("Not enough test ETH to deploy (about 0.001 ETH needed, 0.002 to be safe).");
+      console.log(`Send ${network.name} test ETH from a faucet to ${deployer.address}, then run this again.`);
+      process.exitCode = 1;
+      return;
+    }
+  }
 
   const deploy = async (name, args = []) => {
     const c = await ethers.deployContract(name, args);
