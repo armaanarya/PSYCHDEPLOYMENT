@@ -95,13 +95,15 @@ The receipt check assumes every voter looks up their code. In a real election on
 
 ### Deploy to a public L2 testnet
 
-Get Sepolia test ETH bridged to Arbitrum Sepolia or OP Sepolia on a wallet used only for this. Then, on your own machine:
+Use a MetaMask account made only for this project, funded with Arbitrum Sepolia test ETH from a faucet. On your own computer, in this folder:
 
 ```bash
-DEPLOYER_KEY=0x... npx hardhat run scripts/deploy.js --network arbitrumSepolia
+npx hardhat vars set DEPLOYER_KEY        # paste the account's private key when asked
+npm run wallet -- --network arbitrumSepolia   # shows the address and test ETH balance
+npm run deploy:arb
 ```
 
-Addresses land in `deployments/<network>.json`. The deployer becomes the simulated state election office. Never commit the key.
+Hardhat keeps the key in its own settings on your computer, outside this project, so it never lands in git or your shell history. Remove it later with `npx hardhat vars delete DEPLOYER_KEY`. Addresses land in `deployments/arbitrumSepolia.json`, and the deployer becomes the simulated state election office.
 
 ## Measured gas (local Hardhat, 3 candidates)
 

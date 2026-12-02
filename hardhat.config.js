@@ -1,5 +1,5 @@
 require("@nomicfoundation/hardhat-toolbox");
-const { subtask } = require("hardhat/config");
+const { subtask, vars } = require("hardhat/config");
 const { TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD } = require("hardhat/builtin-tasks/task-names");
 
 const SOLC_VERSION = "0.8.28";
@@ -17,7 +17,10 @@ subtask(TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD, async (args, hre, runSuper) => {
   };
 });
 
-const accounts = process.env.DEPLOYER_KEY ? [process.env.DEPLOYER_KEY] : [];
+// The deploy key lives in Hardhat's own config store on your computer, outside
+// this project, so it never ends up in git or in your shell history.
+// Set it once with: npx hardhat vars set DEPLOYER_KEY
+const accounts = vars.has("DEPLOYER_KEY") ? [vars.get("DEPLOYER_KEY")] : [];
 
 module.exports = {
   solidity: {
