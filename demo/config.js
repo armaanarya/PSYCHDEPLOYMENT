@@ -27,7 +27,7 @@ window.NVP_NETWORKS = {
     deployment: "/deployments/arbitrumSepolia.json",
     simulationLog: "/demo/out/latest-arbitrumSepolia.json",
     logChunk: 9000, // public RPCs cap how many blocks one log query can span
-    ready: false,
+    ready: true,
   },
   opSepolia: {
     label: "OP Sepolia (public testnet)",

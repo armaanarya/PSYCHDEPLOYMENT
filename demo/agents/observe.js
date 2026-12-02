@@ -7,10 +7,10 @@ function plainSelections(sel) {
   return sel.map((c) => ({ a: { x: c.a.x, y: c.a.y }, b: { x: c.b.x, y: c.b.y } }));
 }
 
-async function observe({ registry, board, electionId, receiptReports }) {
+async function observe({ registry, board, electionId, receiptReports, fromBlock = 0 }) {
   const id = electionId;
-  const posted = await board.queryFilter(board.filters.BallotPosted(id));
-  const checkinEvents = await board.queryFilter(board.filters.CheckinsPosted(id));
+  const posted = await board.queryFilter(board.filters.BallotPosted(id), fromBlock);
+  const checkinEvents = await board.queryFilter(board.filters.CheckinsPosted(id), fromBlock);
 
   const precinctIds = new Set();
   for (const e of posted) precinctIds.add(Number(e.args.precinctId));

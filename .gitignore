@@ -11,3 +11,4 @@ deployments/hardhat.json
 deployments/localhost.json
 demo/out/*.log
 demo/out/latest.json
+.testnet-wallets/

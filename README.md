@@ -105,6 +105,17 @@ npm run deploy:arb
 
 Hardhat keeps the key in its own settings on your computer, outside this project, so it never lands in git or your shell history. Remove it later with `npx hardhat vars delete DEPLOYER_KEY`. Addresses land in `deployments/arbitrumSepolia.json`, and the deployer becomes the simulated state election office.
 
+### Run the simulated election on the testnet
+
+The contracts are live on Arbitrum Sepolia (addresses in `deployments/arbitrumSepolia.json`). With the deploy key set as above:
+
+```bash
+npm run sim:arb:drop      # or sim:arb (honest) or sim:arb:stuff
+npm run page              # then open http://127.0.0.1:8080/?network=arbitrumSepolia
+```
+
+Your deploy wallet acts as the state office. On the first run it creates nine role wallets (three trustees, three board members, three county offices) and sends each a little test ETH. Their keys stay in `.testnet-wallets/`, which git ignores. Every step is a real testnet transaction, so the testnet election is smaller (27 voters) and the audit sample is capped at 12 draws. The log says when the cap applied. A run takes about 61 transactions and 9.5M gas. The first run also spends about 0.016 test ETH funding the role wallets.
+
 ## Measured gas (local Hardhat, 3 candidates)
 
 | Action | Gas |

@@ -2,6 +2,12 @@
 //   npx hardhat node                                   (terminal 1)
 //   ATTACK=none|drop|stuff npx hardhat run scripts/simulate.js --network localhost
 //
+// Public testnet (uses the contracts scripts/deploy.js already put there):
+//   ATTACK=drop npx hardhat run scripts/simulate.js --network arbitrumSepolia
+// Your deploy wallet acts as the state office. It creates nine role wallets
+// (trustees, board, county offices), keeps their keys in .testnet-wallets/
+// (git-ignored, test ETH only) and tops each up with a little test ETH.
+//
 // Fake data only. Voters are synthetic ("V-0001"), their identities are random
 // Semaphore identities, and only the county list roots go on-chain.
 //
@@ -26,11 +32,26 @@ if (!["none", "drop", "stuff"].includes(ATTACK)) throw new Error(`unknown ATTACK
 
 const CANDIDATES = ["Candidate A", "Candidate B", "Candidate C"];
 const WEIGHTS = [0.46, 0.4, 0.14];
-const COUNTIES = [
-  { id: 1, name: "County 1", precincts: { 101: 14, 102: 12 } },
-  { id: 2, name: "County 2", precincts: { 201: 13, 202: 11 } },
-  { id: 3, name: "County 3", precincts: { 301: 15 } },
-];
+// On a public testnet every action is a real transaction, so the election is
+// smaller there. SIM_REMOTE=1 runs the testnet path against a local chain.
+const NET = hre.network.name;
+const LOCAL = ["hardhat", "localhost"].includes(NET) && process.env.SIM_REMOTE !== "1";
+const SMALL = !LOCAL || process.env.SIZE === "small";
+const COUNTIES = SMALL
+  ? [
+      { id: 1, name: "County 1", precincts: { 101: 6, 102: 5 } },
+      { id: 2, name: "County 2", precincts: { 201: 5, 202: 6 } },
+      { id: 3, name: "County 3", precincts: { 301: 5 } },
+    ]
+  : [
+      { id: 1, name: "County 1", precincts: { 101: 14, 102: 12 } },
+      { id: 2, name: "County 2", precincts: { 201: 13, 202: 11 } },
+      { id: 3, name: "County 3", precincts: { 301: 15 } },
+    ];
+// Audit draws are one transaction each; cap them on a testnet and say so.
+const MAX_SAMPLE = SMALL ? 12 : Infinity;
+// Test ETH each role wallet is topped up to before a run.
+const ROLE_FUNDING = { trustee: "0.0008", board: "0.0008", office: "0.003" };
 const TURNOUT = 0.85;
 const DEPTH = 16;
 const Phase = ["Setup", "Enrollment", "Voting", "Posting", "Tally", "Audit", "Certified"];
@@ -65,44 +86,87 @@ async function step(phase, actor, action, detail, txPromise) {
   console.log(`[${phase}] ${actor}: ${action}${detail ? " (" + detail + ")" : ""}`);
 }
 
+async function getRoles() {
+  const s = await ethers.getSigners();
+  if (LOCAL) return { state: s[0], trustees: [s[1], s[2], s[3]], boardMembers: [s[4], s[5], s[6]], offices: [s[7], s[8], s[9]] };
+
+  const state = s[0];
+  if (!state) throw new Error("No deploy key set. Run: npx hardhat vars set DEPLOYER_KEY");
+  const file = path.join(__dirname, "..", ".testnet-wallets", `${NET}.json`);
+  let keys;
+  if (fs.existsSync(file)) {
+    keys = JSON.parse(fs.readFileSync(file, "utf8")).keys;
+  } else {
+    keys = Array.from({ length: 9 }, () => ethers.Wallet.createRandom().privateKey);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify({ note: "Test-only role wallets for the simulation. Never put real funds here. Git-ignored.", keys }, null, 2), { mode: 0o600 });
+    console.log(`created 9 role wallets in .testnet-wallets/${NET}.json`);
+  }
+  const ws = keys.map((k) => new ethers.Wallet(k, ethers.provider));
+  const roles = { trustees: ws.slice(0, 3), boardMembers: ws.slice(3, 6), offices: ws.slice(6, 9) };
+  const plan = [
+    ...roles.trustees.map((w) => [w, ROLE_FUNDING.trustee, "trustee"]),
+    ...roles.boardMembers.map((w) => [w, ROLE_FUNDING.board, "board member"]),
+    ...roles.offices.map((w) => [w, ROLE_FUNDING.office, "county office"]),
+  ];
+  for (const [w, amount, label] of plan) {
+    const target = ethers.parseEther(amount);
+    const bal = await ethers.provider.getBalance(w.address);
+    if (bal >= target / 2n) continue;
+    const tx = await state.sendTransaction({ to: w.address, value: target - bal });
+    await tx.wait();
+    console.log(`funded ${label} ${w.address} with ${ethers.formatEther(target - bal)} ETH`);
+  }
+  return { state, ...roles };
+}
+
 async function main() {
   if (hre.network.name === "hardhat") {
     console.warn("Running on the in-process chain. Use --network localhost to keep the chain for the page.");
   }
-  const s = await ethers.getSigners();
-  const state = s[0];
-  const trustees = [s[1], s[2], s[3]];
-  const boardMembers = [s[4], s[5], s[6]];
-  const offices = [s[7], s[8], s[9]];
+  const { state, trustees, boardMembers, offices } = await getRoles();
 
-  // ---- deploy ----
-  const deployBlock = await ethers.provider.getBlockNumber();
-  const registry = await ethers.deployContract("ElectionRegistry", [state.address]);
-  const verifier = await ethers.deployContract("SemaphoreVerifier");
-  const roots = await ethers.deployContract("VoterListRoot", [registry]);
-  const board = await ethers.deployContract("BallotBoard", [registry, roots, verifier]);
-  const tally = await ethers.deployContract("TallyVerifier", [registry, board]);
-  const seedC = await ethers.deployContract("AuditSeed", [registry, board]);
-  await (await registry.setModules(roots, board, tally, seedC)).wait();
-  const addresses = {
-    ElectionRegistry: await registry.getAddress(),
-    SemaphoreVerifier: await verifier.getAddress(),
-    VoterListRoot: await roots.getAddress(),
-    BallotBoard: await board.getAddress(),
-    TallyVerifier: await tally.getAddress(),
-    AuditSeed: await seedC.getAddress(),
-  };
-  const dep = {
-    network: hre.network.name,
-    chainId: Number((await ethers.provider.getNetwork()).chainId),
-    deployer: state.address,
-    deployedAt: new Date().toISOString(),
-    deployBlock,
-    contracts: addresses,
-  };
-  fs.mkdirSync(path.join(__dirname, "..", "deployments"), { recursive: true });
-  fs.writeFileSync(path.join(__dirname, "..", "deployments", `${hre.network.name}.json`), JSON.stringify(dep, null, 2));
-  await step("Setup", "deployer", "deployed five contracts plus Semaphore verifier", Object.values(addresses).join(", "));
+  // ---- contracts: deploy fresh locally, reuse the deployment on a testnet ----
+  const depFile = path.join(__dirname, "..", "deployments", `${NET}.json`);
+  let dep, registry, verifier, roots, board, tally, seedC;
+  if (LOCAL) {
+    const deployBlock = await ethers.provider.getBlockNumber();
+    registry = await ethers.deployContract("ElectionRegistry", [state.address]);
+    verifier = await ethers.deployContract("SemaphoreVerifier");
+    roots = await ethers.deployContract("VoterListRoot", [registry]);
+    board = await ethers.deployContract("BallotBoard", [registry, roots, verifier]);
+    tally = await ethers.deployContract("TallyVerifier", [registry, board]);
+    seedC = await ethers.deployContract("AuditSeed", [registry, board]);
+    await (await registry.setModules(roots, board, tally, seedC)).wait();
+    dep = {
+      network: NET,
+      chainId: Number((await ethers.provider.getNetwork()).chainId),
+      deployer: state.address,
+      deployedAt: new Date().toISOString(),
+      deployBlock,
+      contracts: {
+        ElectionRegistry: await registry.getAddress(),
+        SemaphoreVerifier: await verifier.getAddress(),
+        VoterListRoot: await roots.getAddress(),
+        BallotBoard: await board.getAddress(),
+        TallyVerifier: await tally.getAddress(),
+        AuditSeed: await seedC.getAddress(),
+      },
+    };
+    fs.mkdirSync(path.dirname(depFile), { recursive: true });
+    fs.writeFileSync(depFile, JSON.stringify(dep, null, 2));
+  } else {
+    if (!fs.existsSync(depFile)) throw new Error(`No deployment for ${NET}. Run: npx hardhat run scripts/deploy.js --network ${NET}`);
+    dep = JSON.parse(fs.readFileSync(depFile, "utf8"));
+    const at = (name) => ethers.getContractAt(name, dep.contracts[name], state);
+    [registry, verifier, roots, board, tally, seedC] = await Promise.all(
+      ["ElectionRegistry", "SemaphoreVerifier", "VoterListRoot", "BallotBoard", "TallyVerifier", "AuditSeed"].map(at)
+    );
+    if (!(await registry.isElectionAdmin(state.address))) throw new Error(`${state.address} is not the election admin of ${dep.contracts.ElectionRegistry}`);
+  }
+  const addresses = dep.contracts;
+  await step("Setup", "deployer", LOCAL ? "deployed five contracts plus Semaphore verifier" : `using the contracts already on ${NET}`, Object.values(addresses).join(", "));
+  const fromBlock = await ethers.provider.getBlockNumber(); // events for this election start here
 
   const ctx = { registry, board, tally, trustees };
 
@@ -223,7 +287,7 @@ async function main() {
   await step("Posting", "voters", "looked up tracking codes", `${found} of ${receipts.length} found on the board`);
 
   // ---- placeholder checks run on public data ----
-  const obs = await observe({ registry, board, electionId: id, receiptReports: receipts.map(({ precinct, code }) => ({ precinct, code })) });
+  const obs = await observe({ registry, board, electionId: id, fromBlock, receiptReports: receipts.map(({ precinct, code }) => ({ precinct, code })) });
   const detection = runChecks(obs);
   for (const f of detection.flags) {
     await step("Posting", "placeholder checks", `FLAG: ${f.kind} in precinct ${f.precinct}`, `two checks agree, sent to human board`);
@@ -251,8 +315,9 @@ async function main() {
   const alpha = 0.05;
   // Ballot-comparison sample size with no expected discrepancies (Stark's formula, gamma = 1.03905).
   const raw = margin > 0 ? Math.ceil((-2 * 1.03905 * Math.log(alpha)) / margin) : ballots;
-  const sampleSize = Math.max(5, Math.min(raw, ballots));
-  await step("Tally", "state office", "set audit plan", `sample ${sampleSize} of ${ballots}, risk limit 5%, diluted margin ${(margin * 100).toFixed(1)}%`, seedC.setPlan(id, sampleSize, 500));
+  const sampleSize = Math.max(5, Math.min(raw, ballots, MAX_SAMPLE));
+  const capped = sampleSize < Math.min(raw, ballots);
+  await step("Tally", "state office", "set audit plan", `sample ${sampleSize} of ${ballots}, risk limit 5%, diluted margin ${(margin * 100).toFixed(1)}%${capped ? `, capped from ${raw} for the testnet demo` : ""}`, seedC.setPlan(id, sampleSize, 500));
   await step("Tally", "state office", "moved to Audit", null, registry.advancePhase(id));
 
   for (let i = 0; i < boardMembers.length; i++) {
@@ -269,7 +334,7 @@ async function main() {
   const paperByRecord = new Map();
   for (const list of Object.values(paper)) for (const r of list) paperByRecord.set(recordKey(r.selections), r);
   const posted = new Map();
-  for (const ev of await board.queryFilter(board.filters.BallotPosted(id), deployBlock)) {
+  for (const ev of await board.queryFilter(board.filters.BallotPosted(id), fromBlock)) {
     posted.set(Number(ev.args.globalIndex), ev.args.selections.map((c) => ({ a: { x: c.a.x, y: c.a.y }, b: { x: c.b.x, y: c.b.y } })));
   }
   const comparisons = [];
@@ -325,6 +390,7 @@ async function main() {
       counties: COUNTIES.map((c) => ({ id: c.id, name: c.name, precincts: Object.keys(c.precincts).map(Number), enrolled: Object.values(c.precincts).reduce((a, b) => a + b, 0) })),
       enrolled: voters.length,
       voted: totalVoted,
+      fromBlock,
     },
     receipts,
     missingReceipts,
@@ -332,17 +398,19 @@ async function main() {
     paperCounts,
     detection,
     boardDecisions,
-    audit: { seed: seedValue, sampleSize, riskLimit: alpha, comparisons, outcome: handCount ? "FullHandCount" : "RiskLimitMet" },
+    audit: { seed: seedValue, sampleSize, sampleCappedFrom: capped ? raw : null, riskLimit: alpha, comparisons, outcome: handCount ? "FullHandCount" : "RiskLimitMet" },
     certification: { reportHash, phase: Phase[Number(await registry.phase(id))] },
   });
   const outDir = path.join(__dirname, "..", "demo", "out");
   fs.mkdirSync(outDir, { recursive: true });
   const json = JSON.stringify(log, (k, v) => (typeof v === "bigint" ? v.toString() : v), 2);
-  fs.writeFileSync(path.join(outDir, `run-${ATTACK}.json`), json);
-  fs.writeFileSync(path.join(outDir, "latest.json"), json);
+  const suffix = LOCAL ? "" : `-${NET}`;
+  fs.writeFileSync(path.join(outDir, `run-${ATTACK}${suffix}.json`), json);
+  fs.writeFileSync(path.join(outDir, `latest${suffix}.json`), json);
   console.log(`\nflags: ${detection.flags.length}  single-check findings: ${detection.singles.length}`);
   console.log(`tally ${counts.join("/")}  paper ${paperCounts.join("/")}  audit ${log.audit.outcome}`);
-  console.log(`wrote demo/out/run-${ATTACK}.json and demo/out/latest.json`);
+  console.log(`wrote demo/out/run-${ATTACK}${suffix}.json and demo/out/latest${suffix}.json`);
+  if (!LOCAL) console.log(`state office balance left: ${ethers.formatEther(await ethers.provider.getBalance(state.address))} ETH`);
 }
 
 main().catch((e) => {

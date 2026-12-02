@@ -141,7 +141,8 @@ async function load() {
   S.phase = Number(S.info.phase);
 
   // all events for this election, decoded
-  const from = Number(dep.deployBlock || 0);
+  // Read from where this election's run started if the log says so; otherwise from the deployment.
+  const from = Number((S.log?.election?.id === Number(S.id) && S.log.election.fromBlock) || dep.deployBlock || 0);
   S.ev = {};
   S.feed = [];
   for (const name of Object.keys(ABI)) {

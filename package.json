@@ -13,7 +13,11 @@
     "demo:stuff": "ATTACK=stuff node scripts/demo.js",
     "simulate": "hardhat run scripts/simulate.js --network localhost",
     "wallet": "hardhat run scripts/check-wallet.js",
-    "deploy:arb": "hardhat run scripts/deploy.js --network arbitrumSepolia"
+    "deploy:arb": "hardhat run scripts/deploy.js --network arbitrumSepolia",
+    "page": "node scripts/serve-demo.js",
+    "sim:arb": "hardhat run scripts/simulate.js --network arbitrumSepolia",
+    "sim:arb:drop": "ATTACK=drop hardhat run scripts/simulate.js --network arbitrumSepolia",
+    "sim:arb:stuff": "ATTACK=stuff hardhat run scripts/simulate.js --network arbitrumSepolia"
   },
   "keywords": [],
   "author": "",

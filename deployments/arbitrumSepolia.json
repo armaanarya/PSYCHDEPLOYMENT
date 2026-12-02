@@ -1,0 +1,15 @@
+{
+  "network": "arbitrumSepolia",
+  "chainId": 421614,
+  "deployer": "0xe56CAa3DC6b3F7F83778f31E57c93De64ce969D7",
+  "deployedAt": "2026-12-02T16:59:14.833Z",
+  "deployBlock": 334501475,
+  "contracts": {
+    "ElectionRegistry": "0x62dbdCfC13Ff78F0f0646B5A042367e0AD1E79F2",
+    "SemaphoreVerifier": "0x4a6f8f6a37c3F913eEd632fBdb0984d8FCEb7D75",
+    "VoterListRoot": "0xe48b0Eb2D0F213694e36c0A2a68cB91f5B5A43B3",
+    "BallotBoard": "0xd1888e47BEa0F775323276aa46F55047Fb7a6D43",
+    "TallyVerifier": "0x5Ae8d1601b67f80156dF0597e5094D9341bf3f9A",
+    "AuditSeed": "0xad6559cAe3c9d3D7b09143Fe37d50aB0F5b5D53e"
+  }
+}
